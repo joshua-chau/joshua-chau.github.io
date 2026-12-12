@@ -154,6 +154,30 @@
   margin-top: 1.25rem;
 }
 
+/* One degree within the education card */
+.edu-program {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--timeline-line);
+}
+
+.edu-program-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.edu-program-header .edu-degree {
+  margin: 0;
+}
+
+.edu-program .awards-row {
+  margin-bottom: 0;
+}
+
 .awards-row {
   display: flex;
   flex-wrap: wrap;
