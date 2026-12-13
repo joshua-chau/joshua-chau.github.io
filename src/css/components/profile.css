@@ -92,6 +92,11 @@
   margin: 0.25rem 0 0;
 }
 
+/* Keep each headline phrase whole; wrap only at the · separators */
+.profile-headline span {
+  white-space: nowrap;
+}
+
 .profile-location {
   font-size: 0.9rem;
   color: var(--text-muted);
