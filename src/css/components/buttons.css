@@ -81,6 +81,12 @@
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
   transition: all 0.3s ease;
   margin-top: 1rem;
+  cursor: pointer;
+}
+
+/* While a message is sending, the button is disabled: no hand cursor */
+.primary-btn:disabled {
+  cursor: default;
 }
 
 .primary-btn:hover {
