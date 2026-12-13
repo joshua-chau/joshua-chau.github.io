@@ -80,7 +80,7 @@
 
 .leaflet-popup-content {
   margin: 12px 16px !important;
-  font-family: "Inter", system-ui, sans-serif !important;
+  font-family: "Inter Variable", "Inter", system-ui, sans-serif !important;
 }
 
 .popup-title {

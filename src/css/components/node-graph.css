@@ -65,7 +65,7 @@
 .graph-label,
 .graph-label-en {
   fill: rgba(255, 255, 255, 0.9);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Inter Variable", "Inter", system-ui, sans-serif;
   pointer-events: none;
   user-select: none;
 }

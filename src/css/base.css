@@ -1,6 +1,6 @@
 /* ===== Base ===== */
 body {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Inter Variable", "Inter", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   margin: 0;
