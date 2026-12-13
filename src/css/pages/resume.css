@@ -1,11 +1,5 @@
-/* ===== Hero Section for Experience ===== */
-.hero-section {
-  min-height: calc(100vh - 6rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-bottom: 2rem;
-}
+/* ===== Hero Section for Experience =====
+   Sizes to its content; spacing below comes from .resume-section like every other section */
 
 /* ===== Resume Section ===== */
 .resume-section {
