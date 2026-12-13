@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Astro's generated types
+.astro/
+
 # Environment variables (secrets)
 .env
 .env.local
