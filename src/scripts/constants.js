@@ -25,6 +25,12 @@ export const SIDEBAR_STORAGE_KEY = "sidebar-expanded";
 /** Web3Forms submission endpoint. */
 export const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 
+/**
+ * Web3Forms access key for the contact form. Public by design: it can only send
+ * messages to the site owner's inbox, not read them. To change it, replace it here.
+ */
+export const WEB3FORMS_KEY = "6429eb6f-f7d0-431a-9703-053d00247019";
+
 /** Default email address used by the clipboard copy button. */
 export const CONTACT_EMAIL = "joshuatt.chau@mail.utoronto.ca";
 

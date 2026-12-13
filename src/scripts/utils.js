@@ -1,11 +1,3 @@
-/**
- * Updates the footer copyright year to the current calendar year.
- */
-export function updateYear() {
-  const y = document.getElementById("year");
-  if (y) y.textContent = new Date().getFullYear();
-}
-
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 /**

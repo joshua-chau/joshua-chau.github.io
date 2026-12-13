@@ -88,7 +88,8 @@ const ogImage = new URL("/pics/og-card.png", Astro.site).href;
 </html>
 
 <script>
-  // Sidebar, theme, contact form, journal, animations, clipboard, node graph.
-  // Phase 5 moves each module into the component that uses it.
-  import "../js/main.js";
+  // Fade sections in as they scroll into view (every page has .fade-in sections).
+  // Each component loads its own script: Sidebar, ThemeToggle, ContactForm, NodeGraph, JourneyMap.
+  import { initAnimations } from "../scripts/animations.js";
+  initAnimations();
 </script>

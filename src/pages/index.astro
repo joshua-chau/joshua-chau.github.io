@@ -2,15 +2,13 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Storyline from "../components/Storyline.astro";
 import ContactForm from "../components/ContactForm.astro";
+import NodeGraph from "../components/NodeGraph.astro";
 ---
 
 <BaseLayout
   title="About"
   description="Personal webpage of Joshua Chau — Computer Engineering graduate and Industrial Engineering MEng student at the University of Toronto."
 >
-  <!-- d3 draws the node graph that opens from the profile photo. Phase 5 loads it from npm. -->
-  <script is:inline slot="head" src="https://d3js.org/d3.v7.min.js"></script>
-
   <div class="profile-card fade-in">
     <div class="profile-banner">
       <img src="/pics/starry_banner.png" alt="Profile Banner" />
@@ -63,4 +61,5 @@ import ContactForm from "../components/ContactForm.astro";
 
   <Storyline />
   <ContactForm />
+  <NodeGraph />
 </BaseLayout>

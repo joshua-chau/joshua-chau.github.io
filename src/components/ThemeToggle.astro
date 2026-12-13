@@ -1,7 +1,7 @@
 ---
 /**
  * Theme button in the sidebar. It cycles light → dark → eye-protection
- * (src/js/modules/theme.js handles the click).
+ * (src/scripts/theme.js handles the click).
  *
  * All three icon/label pairs are in the HTML, and sidebar.css shows the one that
  * matches <html data-theme>. The inline script in BaseLayout sets data-theme before
@@ -27,3 +27,9 @@ import Icon from "./Icon.astro";
     <span class="theme-opt theme-opt-eye">Light mode</span>
   </span>
 </button>
+
+<script>
+  // Cycles the theme, saves it, and follows the system setting until one is chosen.
+  import { initTheme } from "../scripts/theme.js";
+  initTheme();
+</script>

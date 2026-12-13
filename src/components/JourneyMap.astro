@@ -1,0 +1,40 @@
+---
+/**
+ * The Journey map: legend, Leaflet map and the "Photos from …" section that
+ * opens when a visited place is clicked. Markers come from src/data/journey.ts;
+ * src/scripts/journey-map.js draws them.
+ *
+ * Leaflet's CSS is imported here, after BaseLayout imports the site's CSS, so it
+ * comes after the site's CSS, the same order as before the migration. The site's
+ * map overrides (src/css/pages/journey.css) use !important or more specific
+ * selectors, so they apply either way.
+ */
+import "leaflet/dist/leaflet.css";
+---
+
+<div class="map-legend">
+  <span class="legend-item"
+    ><span class="legend-color visited"></span> Visited</span
+  >
+  <span class="legend-item"
+    ><span class="legend-color future"></span> Future</span
+  >
+</div>
+
+<div class="map-container-wrapper">
+  <div id="journeyMap" class="journey-map"></div>
+</div>
+
+<div id="photos-section" class="photos-section hidden">
+  <h3 id="photos-title">Photos</h3>
+  <div class="photos-grid">
+    <p class="placeholder-text">
+      To be updated... (photos collection being developed continually)
+    </p>
+  </div>
+</div>
+
+<script>
+  import { initJourneyMap } from "../scripts/journey-map.js";
+  initJourneyMap();
+</script>

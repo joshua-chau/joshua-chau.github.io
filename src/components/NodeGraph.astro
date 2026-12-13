@@ -1,0 +1,28 @@
+---
+/**
+ * The node graph that opens when the profile photo (#profileAvatar) is clicked.
+ * No markup of its own: src/scripts/node-graph.js builds the overlay.
+ *
+ * The graph code (with d3) is a separate download that starts only when someone
+ * heads for the photo (pointer over it or touching it) or clicks it, so it never
+ * slows down the first load of the homepage.
+ */
+---
+
+<script>
+  const avatar = document.getElementById("profileAvatar");
+  let graph: Promise<typeof import("../scripts/node-graph.js")> | undefined;
+  const load = () => (graph ??= import("../scripts/node-graph.js"));
+
+  if (avatar) {
+    avatar.addEventListener("pointerenter", load, { once: true });
+    avatar.addEventListener("click", () => {
+      load()
+        .then((m) => m.openGraph())
+        .catch((err) => {
+          graph = undefined; // let the next click try again
+          console.error("[node-graph] Could not load the graph:", err);
+        });
+    });
+  }
+</script>

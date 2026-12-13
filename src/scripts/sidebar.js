@@ -81,31 +81,17 @@ export function initSidebar() {
     });
   }
 
-  // Ensure nav link clicks navigate correctly (delegate from nav)
-  const sidebarNav = sidebar.querySelector("nav");
-  if (sidebarNav) {
-    sidebarNav.addEventListener("click", (e) => {
-      const link = e.target.closest("a");
-      if (link && link.href) {
-        window.location.href = link.href;
-      }
-    });
-  }
+  // Menu links are plain links and navigate on their own. (A click handler that set
+  // window.location.href was removed in the migration: it also navigated the current
+  // tab on Ctrl+click, which should only open a new tab.)
 
-  // Reset state on media query match (performance optimization over resize)
+  // Close the mobile menu when the window widens to the desktop layout
   const mediaQuery = window.matchMedia(`(min-width: ${MOBILE_BREAKPOINT + 1}px)`);
-  const handleMediaChange = (e) => {
+  mediaQuery.addEventListener("change", (e) => {
     if (e.matches) {
       document.body.classList.remove("sidebar-open");
       if (sidebarToggle) setIcon(sidebarToggle, "menu");
       updateMobileToggleLabel();
     }
-  };
-
-  if (mediaQuery.addEventListener) {
-    mediaQuery.addEventListener("change", handleMediaChange);
-  } else {
-    // Fallback for older browsers
-    mediaQuery.addListener(handleMediaChange);
-  }
+  });
 }

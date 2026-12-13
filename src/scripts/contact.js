@@ -2,26 +2,11 @@
  * Contact form module.
  *
  * Initializes the mock-chat contact form and submits messages via the
- * Web3Forms API. The access key is read from a Vite environment variable
- * (`VITE_WEB3FORMS_KEY`) with a hardcoded fallback for development.
+ * Web3Forms API, using the access key in constants.js.
  *
  * @module contact
  */
-import { WEB3FORMS_URL } from "./constants.js";
-
-// ── Configuration ────────────────────────────────────────────────────────
-
-/**
- * Resolve the Web3Forms access key.
- * Prefers the Vite env var so the key can be rotated without code changes.
- * Falls back to the original key for local development.
- *
- * NOTE: Web3Forms access keys are designed to be public-facing (they only
- * allow *sending* to your inbox, not reading), but keeping them out of
- * source makes rotation and per-environment overrides trivial.
- */
-const WEB3FORMS_KEY =
-  import.meta.env.VITE_WEB3FORMS_KEY || "6429eb6f-f7d0-431a-9703-053d00247019";
+import { WEB3FORMS_URL, WEB3FORMS_KEY } from "./constants.js";
 
 const LOG_PREFIX = "[contact]";
 

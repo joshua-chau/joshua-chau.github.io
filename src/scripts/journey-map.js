@@ -3,16 +3,18 @@
  *
  * Renders an interactive Leaflet map showing visited and future-goal
  * locations. Marker popups use safe DOM construction to prevent XSS.
+ * Called by src/components/JourneyMap.astro.
  *
- * @module journey
+ * @module journey-map
  */
+import L from "leaflet";
 import { JOURNEY_LOCATIONS } from "../data/journey";
 import {
   TILE_LAYER_URL,
   TILE_LAYER_ATTRIBUTION,
-} from "./modules/constants.js";
+} from "./constants.js";
 
-document.addEventListener("DOMContentLoaded", () => {
+export function initJourneyMap() {
   const mapElement = document.getElementById("journeyMap");
 
   if (!mapElement) return;
@@ -59,6 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
   JOURNEY_LOCATIONS.forEach((loc) => {
     const icon = loc.type === "visited" ? visitedIcon : futureIcon;
     const marker = L.marker(loc.coords, { icon: icon }).addTo(map);
+    // Each marker is a button (Leaflet makes it focusable); name it for screen readers,
+    // e.g. "Toronto, Visited". aria-label rather than Leaflet's title option, which
+    // would also add a hover tooltip.
+    marker.getElement().setAttribute("aria-label", `${loc.name}, ${loc.status}`);
 
     // Build popup content safely using DOM API to prevent XSS
     const popupContainer = document.createElement("div");
@@ -115,4 +121,4 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", () => {
     map.invalidateSize();
   });
-});
+}

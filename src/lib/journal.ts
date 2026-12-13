@@ -30,7 +30,7 @@ export function entryHeading(entry: JournalEntry): string {
 
 /**
  * Link ID from a heading, e.g. "october-25-2025-—-starting-my-personal-webpage".
- * Same rules as the browser code before the migration (src/js/modules/journal.js),
+ * Same rules as the browser code before the migration (the deleted src/js/modules/journal.js),
  * so links to existing entries keep working. Letters outside a–z are dropped, which
  * is why "February 16, 2026 — 除夕" becomes "february-16-2026-—-".
  */

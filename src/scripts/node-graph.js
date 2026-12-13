@@ -4,8 +4,33 @@
  * Opens a fullscreen overlay when the profile avatar is clicked.
  * Renders a galaxy-burst graph centered on "Joshua Chau" with
  * drag, click-to-inspect, and keyboard-dismiss interactions.
+ *
+ * Loaded on demand by src/components/NodeGraph.astro, which calls openGraph().
  */
-import { GRAPH_NODES, GRAPH_LINKS } from "../../data/graph";
+import {
+  forceSimulation,
+  forceLink,
+  forceManyBody,
+  forceCenter,
+  forceCollide,
+} from "d3-force";
+import { select } from "d3-selection";
+import { drag } from "d3-drag";
+import { easeElasticOut } from "d3-ease";
+import "d3-transition"; // adds .transition() to selections
+import { GRAPH_NODES, GRAPH_LINKS } from "../data/graph";
+
+// Only the d3 parts the graph uses, under the usual d3.* names.
+const d3 = {
+  forceSimulation,
+  forceLink,
+  forceManyBody,
+  forceCenter,
+  forceCollide,
+  select,
+  drag,
+  easeElasticOut,
+};
 
 // ── Constants ────────────────────────────────────────────────────────────
 const NODE_RADIUS = { 0: 40, 1: 24, 2: 13 };
@@ -27,27 +52,12 @@ const GROUP_LABELS = {
   personal: "说明书 · Personal",
 };
 
-// ── Public API ───────────────────────────────────────────────────────────
-
-/** Attach click listener to the profile avatar. */
-export function initNodeGraph() {
-  const avatar = document.getElementById("profileAvatar");
-  if (!avatar) return;
-
-  avatar.addEventListener("click", openGraph);
-}
-
 // ── Overlay Lifecycle ────────────────────────────────────────────────────
 
-function openGraph() {
+/** Open the graph overlay (does nothing if it's already open). */
+export function openGraph() {
   // Guard: prevent duplicate overlays
   if (document.getElementById("graphOverlay")) return;
-
-  const d3 = window.d3;
-  if (!d3) {
-    console.error("[node-graph] D3.js is not loaded.");
-    return;
-  }
 
   // ── Build overlay DOM ──────────────────────────────────────────────
   const overlay = document.createElement("div");

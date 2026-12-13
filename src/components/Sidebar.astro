@@ -2,7 +2,7 @@
 /**
  * Site navigation: the mobile menu button, the backdrop behind the open mobile menu,
  * and the sidebar rail with the menu and the theme button.
- * src/js/modules/sidebar.js handles opening, closing and expanding.
+ * src/scripts/sidebar.js handles opening, closing and expanding.
  */
 import Icon from "./Icon.astro";
 import ThemeToggle from "./ThemeToggle.astro";
@@ -100,4 +100,10 @@ const path = Astro.url.pathname.endsWith("/")
   if (localStorage.getItem("sidebar-expanded") === "true") {
     document.getElementById("appSidebar").classList.add("expanded");
   }
+</script>
+
+<script>
+  // Desktop expand/collapse, mobile menu, and labels for both buttons.
+  import { initSidebar } from "../scripts/sidebar.js";
+  initSidebar();
 </script>

@@ -417,3 +417,9 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
     />
   </a>
 </BaseLayout>
+
+<script>
+  // The Email button in the contact bar copies the address.
+  import { initClipboard } from "../../scripts/clipboard.js";
+  initClipboard();
+</script>

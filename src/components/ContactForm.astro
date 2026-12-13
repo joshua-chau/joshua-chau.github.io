@@ -1,7 +1,7 @@
 ---
 /**
  * Contact section on the homepage. The message is sent through Web3Forms by
- * src/js/modules/contact.js, which finds the fields by their ids.
+ * src/scripts/contact.js, which finds the fields by their ids.
  */
 ---
 
@@ -46,3 +46,8 @@
     </div>
   </div>
 </section>
+
+<script>
+  import { initContact } from "../scripts/contact.js";
+  initContact();
+</script>
