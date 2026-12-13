@@ -4,16 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="view-transition" content="same-origin" />
-    <title>Professions | Joshua Chau</title>
+    <title>Experience | Joshua Chau</title>
     <link rel="icon" href="/pics/web-logo.png" type="image/png" />
     <meta
       name="description"
-      content="Professions and Portfolio of Joshua Chau — Computer Engineering graduate and Industrial Engineering MEng student at the University of Toronto, with experience in software performance engineering and machine learning research."
+      content="Experience and portfolio of Joshua Chau — Computer Engineering graduate and Industrial Engineering MEng student at the University of Toronto, with experience in software performance engineering and machine learning research."
     />
-    <meta property="og:title" content="Professions | Joshua Chau" />
+    <meta property="og:title" content="Experience | Joshua Chau" />
     <meta
       property="og:description"
-      content="Professions and Portfolio of Joshua Chau — Computer Engineering graduate and Industrial Engineering MEng student at the University of Toronto, with experience in software performance engineering and machine learning research."
+      content="Experience and portfolio of Joshua Chau — Computer Engineering graduate and Industrial Engineering MEng student at the University of Toronto, with experience in software performance engineering and machine learning research."
     />
     <meta
       property="og:image"
@@ -85,6 +85,14 @@
           </svg>
           <span class="nav-label">About</span>
         </a>
+        <a href="/professions/" class="active" title="Experience">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"
+            />
+          </svg>
+          <span class="nav-label">Experience</span>
+        </a>
         <a href="/journal/" title="Journal">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
             <path
@@ -92,14 +100,6 @@
             />
           </svg>
           <span class="nav-label">Journal</span>
-        </a>
-        <a href="/professions/" class="active" title="Professions">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"
-            />
-          </svg>
-          <span class="nav-label">Professions</span>
         </a>
         <a href="/journey/" title="Journey">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
@@ -396,6 +396,66 @@
             Selected Engineering Projects
           </h2>
           <div class="project-grid">
+
+            <div class="project-card">
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#shield"></use></svg></div>
+              <h3>ScamAware — Scam Awareness Training Platform</h3>
+              <span class="project-type">Course Project</span>
+              <p>
+                Designed a multi-agent Next.js training app where users practise
+                spotting scams in simulated conversations, then get
+                classification feedback and coaching. Wrote the LLM prompts and
+                scoring rules from Canada Revenue Agency guidance and built 20
+                scam and legitimate scenarios.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag js">Next.js</span>
+                <span class="tech-tag js">TypeScript</span>
+                <span class="tech-tag data">LLM Agents</span>
+              </div>
+              <div class="project-meta-flex">
+                <span class="project-date m-0">Sep 2026 – Present</span>
+                <span class="timeline-badge incoming-badge badge-sm"
+                  >In Progress</span
+                >
+              </div>
+            </div>
+
+            <div class="project-card">
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#package"></use></svg></div>
+              <h3>CirKit — Item-Sharing Web App</h3>
+              <span class="project-type">Course Project</span>
+              <p>
+                Built a Next.js app for sharing items within groups: a
+                Prisma-backed dashboard for inventory and borrowing requests,
+                real-time notifications with Server-Sent Events, and Cloudflare
+                R2 image storage with server-side upload checks.
+              </p>
+              <div class="tech-tags">
+                <span class="tech-tag js">Next.js</span>
+                <span class="tech-tag data">Prisma</span>
+                <span class="tech-tag tool">Server-Sent Events</span>
+                <span class="tech-tag tool">Cloudflare R2</span>
+              </div>
+              <div class="project-links">
+                <a
+                  class="project-link"
+                  href="https://github.com/joshua-chau/CirKit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="CirKit source code on GitHub"
+                >
+                  <svg class="ui-icon" fill="currentColor" aria-hidden="true"><use href="/pics/icons.svg#github"></use></svg>
+                  Repo
+                </a>
+              </div>
+              <div class="project-meta-flex">
+                <span class="project-date m-0">Sep 2026 – Present</span>
+                <span class="timeline-badge incoming-badge badge-sm"
+                  >In Progress</span
+                >
+              </div>
+            </div>
             <div class="project-card">
               <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#volume"></use></svg></div>
               <h3>VIVIDpdf — Text-to-Speech Web App</h3>
@@ -410,6 +470,18 @@
                 <span class="tech-tag js">JavaScript</span>
                 <span class="tech-tag data">AI/TTS</span>
                 <span class="tech-tag tool">Cloudflare</span>
+              </div>
+              <div class="project-links">
+                <a
+                  class="project-link"
+                  href="https://github.com/Nathan903/VIVIDpdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="VIVIDpdf source code on GitHub"
+                >
+                  <svg class="ui-icon" fill="currentColor" aria-hidden="true"><use href="/pics/icons.svg#github"></use></svg>
+                  Repo
+                </a>
               </div>
               <span class="project-date">Sep 2025 – May 2026</span>
             </div>

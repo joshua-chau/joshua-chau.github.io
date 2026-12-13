@@ -1,4 +1,4 @@
-/* ===== Hero Section for Professions ===== */
+/* ===== Hero Section for Experience ===== */
 .hero-section {
   min-height: calc(100vh - 6rem);
   display: flex;
@@ -318,6 +318,45 @@
   align-items: center;
   margin-top: auto;
   padding-top: 1rem;
+}
+
+/* Repo / Demo buttons on project cards */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--timeline-line);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.project-link:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* Cards without the date/badge row: keep the date clear of the buttons */
+.project-links + .project-date {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+.project-link .ui-icon {
+  width: 14px;
+  height: 14px;
 }
 
 .project-date.m-0 {
