@@ -1,0 +1,103 @@
+---
+/**
+ * Site navigation: the mobile menu button, the backdrop behind the open mobile menu,
+ * and the sidebar rail with the menu and the theme button.
+ * src/js/modules/sidebar.js handles opening, closing and expanding.
+ */
+import Icon from "./Icon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+/** Menu order: About, Experience, Journal, Journey. */
+const links = [
+  {
+    href: "/",
+    label: "About",
+    icon: "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z",
+  },
+  {
+    href: "/professions/",
+    label: "Experience",
+    icon: "M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z",
+  },
+  {
+    href: "/journal/",
+    label: "Journal",
+    icon: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+  },
+  {
+    href: "/journey/",
+    label: "Journey",
+    icon: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
+  },
+];
+
+// The current page, with a trailing slash so "/professions" and "/professions/" match.
+const path = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+---
+
+<!-- Mobile menu button (shown on small screens only) -->
+<button
+  id="sidebarToggle"
+  class="sidebar-toggle"
+  aria-label="Open sidebar"
+  title="Open sidebar"
+>
+  <Icon name="menu" />
+</button>
+<!-- Backdrop behind the open mobile menu -->
+<div id="sidebarBackdrop" class="backdrop"></div>
+
+<header class="sidebar" id="appSidebar">
+  <div class="sidebar-top">
+    <button
+      id="sidebarExpandBtn"
+      class="sidebar-expand-btn"
+      aria-label="Expand sidebar"
+      title="Expand sidebar"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <h2 class="sidebar-name">Joshua Chau</h2>
+
+  <nav>
+    {
+      links.map(({ href, label, icon }) => (
+        <a
+          href={href}
+          class={href === path ? "active" : undefined}
+          title={label}
+        >
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d={icon} />
+          </svg>
+          <span class="nav-label">{label}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="sidebar-bottom">
+    <ThemeToggle />
+  </div>
+</header>
+<!-- Restore the desktop expanded state before the first paint, so it doesn't flicker -->
+<script is:inline>
+  if (localStorage.getItem("sidebar-expanded") === "true") {
+    document.getElementById("appSidebar").classList.add("expanded");
+  }
+</script>

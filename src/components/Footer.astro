@@ -1,0 +1,42 @@
+---
+/** Page footer: GitHub and LinkedIn links. */
+import Icon from "./Icon.astro";
+
+const links = [
+  {
+    href: "https://github.com/joshua-chau",
+    title: "View on GitHub",
+    class: "github-btn",
+    icon: "github",
+  },
+  {
+    href: "https://www.linkedin.com/in/tsz-tung-chau/",
+    title: "View on LinkedIn",
+    class: "linkedin-btn",
+    icon: "linkedin",
+  },
+] as const;
+---
+
+<footer>
+  {
+    links.map((link) => (
+      <a
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={link.title}
+        class={link.class}
+      >
+        <Icon
+          name={link.icon}
+          class=""
+          width="24"
+          height="24"
+          fill="currentColor"
+          style="width: 24px; height: 24px"
+        />
+      </a>
+    ))
+  }
+</footer>

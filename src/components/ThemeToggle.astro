@@ -1,0 +1,29 @@
+---
+/**
+ * Theme button in the sidebar. It cycles light → dark → eye-protection
+ * (src/js/modules/theme.js handles the click).
+ *
+ * All three icon/label pairs are in the HTML, and sidebar.css shows the one that
+ * matches <html data-theme>. The inline script in BaseLayout sets data-theme before
+ * the first paint, so the right pair shows without waiting for any script.
+ */
+import Icon from "./Icon.astro";
+---
+
+<button
+  id="themeToggle"
+  class="theme-toggle"
+  aria-label="Toggle theme"
+  title="Toggle theme"
+>
+  <span class="nav-icon">
+    <Icon name="moon" class="ui-icon theme-opt theme-opt-light" />
+    <Icon name="eye" class="ui-icon theme-opt theme-opt-dark" />
+    <Icon name="sun" class="ui-icon theme-opt theme-opt-eye" />
+  </span>
+  <span class="nav-label">
+    <span class="theme-opt theme-opt-light">Dark mode</span>
+    <span class="theme-opt theme-opt-dark">Eye protection</span>
+    <span class="theme-opt theme-opt-eye">Light mode</span>
+  </span>
+</button>

@@ -1,0 +1,22 @@
+---
+/**
+ * An icon from the sprite (public/pics/icons.svg).
+ *
+ *   <Icon name="github" />                      → class="ui-icon" (sized by CSS)
+ *   <Icon name="moon" class="ui-icon theme-opt" />
+ *   <Icon name="github" class="" width="24" />  → no class
+ *
+ * Decorative by default (aria-hidden); give the surrounding link or button the label.
+ */
+import type { HTMLAttributes } from "astro/types";
+import type { IconName } from "./icon-names";
+
+interface Props extends Omit<HTMLAttributes<"svg">, "class"> {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className = "ui-icon", ...attrs } = Astro.props;
+---
+
+<svg class={className || undefined} aria-hidden="true" {...attrs}><use href={`/pics/icons.svg#${name}`}></use></svg>

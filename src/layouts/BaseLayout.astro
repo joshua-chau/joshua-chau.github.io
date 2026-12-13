@@ -1,0 +1,94 @@
+---
+/**
+ * The frame every page shares: <head> (title, description, link-preview tags,
+ * icons, theme script), the sidebar and the footer.
+ *
+ * Usage:
+ *   <BaseLayout title="About" description="...">
+ *     <script is:inline slot="head" src="..."></script>   (optional, page-specific)
+ *     ...page content (goes inside <main>)...
+ *     <a slot="after" class="download-fab" ...>...</a>   (optional, after the page)
+ *   </BaseLayout>
+ */
+import "../css/style.css";
+import Sidebar from "../components/Sidebar.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  /** Page name; the tab and link previews show "<title> | Joshua Chau". */
+  title: string;
+  /** One or two sentences for search results and link previews. */
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = `${title} | Joshua Chau`;
+
+// Full address of this page, always with a trailing slash (e.g. .../professions/).
+const path = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const pageUrl = new URL(path, Astro.site).href;
+const ogImage = new URL("/pics/og-card.png", Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="view-transition" content="same-origin" />
+    <title>{fullTitle}</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={pageUrl} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Tsz Tung (Joshua) Chau, Software &amp; AI engineering, Industrial Engineering MEng at the University of Toronto"
+    />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:type" content="website" />
+    <!-- Ask Discord, LinkedIn, Slack and X to show og:image as a large banner -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--
+      Apply the saved theme before the first paint, so the page and the theme button
+      never flash the wrong theme. is:inline keeps it in place, unbundled and undelayed.
+    -->
+    <script is:inline>
+      (() => {
+        const theme =
+          localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+
+  <body>
+    <Sidebar />
+
+    <div class="content-wrapper">
+      <main>
+        <slot />
+      </main>
+      <Footer />
+    </div>
+
+    <slot name="after" />
+  </body>
+</html>
+
+<script>
+  // Sidebar, theme, contact form, journal, animations, clipboard, node graph.
+  // Phase 5 moves each module into the component that uses it.
+  import "../js/main.js";
+</script>
