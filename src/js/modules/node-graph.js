@@ -5,7 +5,7 @@
  * Renders a galaxy-burst graph centered on "Joshua Chau" with
  * drag, click-to-inspect, and keyboard-dismiss interactions.
  */
-import { GRAPH_NODES, GRAPH_LINKS } from "./graph-data.js";
+import { GRAPH_NODES, GRAPH_LINKS } from "../../data/graph";
 
 // ── Constants ────────────────────────────────────────────────────────────
 const NODE_RADIUS = { 0: 40, 1: 24, 2: 13 };

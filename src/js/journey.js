@@ -6,7 +6,7 @@
  *
  * @module journey
  */
-import { JOURNEY_LOCATIONS } from "./journey-data.js";
+import { JOURNEY_LOCATIONS } from "../data/journey";
 import {
   TILE_LAYER_URL,
   TILE_LAYER_ATTRIBUTION,

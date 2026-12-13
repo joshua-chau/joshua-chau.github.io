@@ -2,22 +2,22 @@
  * Location data for the Journey map.
  *
  * Each entry describes a place that has been visited or is a future travel
- * goal. Kept in a dedicated data module (parallel to `graph-data.js`) so
+ * goal. Kept in a dedicated data module (parallel to `graph.ts`) so
  * the rendering logic in `journey.js` stays focused on map setup.
- *
- * @module journey-data
  */
 
-/**
- * @typedef {object} JourneyLocation
- * @property {string}          name   - Human-readable place name.
- * @property {[number,number]} coords - `[latitude, longitude]` pair.
- * @property {string}          status - Display label (e.g. "Visited", "Future Goal").
- * @property {"visited"|"future"} type - Category used for icon selection.
- */
+export interface JourneyLocation {
+  /** Place name, shown in the marker popup. */
+  name: string;
+  /** [latitude, longitude] */
+  coords: [number, number];
+  /** Popup label. */
+  status: "Visited" | "Future Goal";
+  /** Marker colour: visited = green, future = orange. */
+  type: "visited" | "future";
+}
 
-/** @type {JourneyLocation[]} */
-export const JOURNEY_LOCATIONS = [
+export const JOURNEY_LOCATIONS: readonly JourneyLocation[] = [
   // Visited
   { name: "Toronto",               coords: [43.6532,  -79.3832], status: "Visited",     type: "visited" },
   { name: "Hong Kong",             coords: [22.3193,  114.1694], status: "Visited",     type: "visited" },

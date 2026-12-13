@@ -1,11 +1,27 @@
 /**
- * Graph data for the interactive portfolio node graph.
+ * Graph data for the interactive portfolio node graph (opened from the profile photo on Home).
  *
  * Nodes are organized in 3 levels:
  *   0 = root, 1 = core dimension, 2 = detail
  *
  * Links define hierarchy (parent→child) and cross-dimensional relationships.
+ * A link that names a node id not in GRAPH_NODES fails the type check.
  */
+
+export type GraphGroup = "root" | "engineer" | "thinker" | "explorer" | "personal";
+
+export interface GraphNode {
+  id: string;
+  /** Main label under the node. */
+  label: string;
+  /** English sub-label (level 1 nodes). */
+  labelEn?: string;
+  level: 0 | 1 | 2;
+  /** Colour group; level 2 nodes use their parent's group. */
+  group: GraphGroup;
+  /** Text in the detail panel when the node is selected. */
+  desc: string;
+}
 
 export const GRAPH_NODES = [
   // ── Root ──────────────────────────────────────────────────────────────
@@ -14,7 +30,7 @@ export const GRAPH_NODES = [
     label: "Joshua Chau",
     level: 0,
     group: "root",
-    desc: "Computer Engineering student at the University of Toronto. Curious about how technology shapes our world — and how we shape technology.",
+    desc: "Computer Engineering graduate (BASc) and Industrial Engineering MEng student at the University of Toronto. Curious about how technology shapes our world — and how we shape technology.",
   },
 
   // ── Level 1 — Core Dimensions ─────────────────────────────────────────
@@ -64,7 +80,7 @@ export const GRAPH_NODES = [
     label: "VIVIDpdf",
     level: 2,
     group: "engineer",
-    desc: "A passion project — a high-performance PDF processing tool. Built from scratch to solve real-world document workflow pain points.",
+    desc: "Our capstone project — a text-to-speech web app that reads PDF documents aloud, built with friends in the final year of our Computer Engineering undergrad.",
   },
   {
     id: "systems",
@@ -142,9 +158,18 @@ export const GRAPH_NODES = [
     group: "personal",
     desc: "Tracking personal growth over time — skills learned, habits built, milestones reached. The changelog of becoming.",
   },
-];
+] as const satisfies readonly GraphNode[];
 
-export const GRAPH_LINKS = [
+export type GraphNodeId = (typeof GRAPH_NODES)[number]["id"];
+
+export interface GraphLink {
+  source: GraphNodeId;
+  target: GraphNodeId;
+  /** hierarchy: parent → child (solid); cross: related across groups (dashed, amber). */
+  type: "hierarchy" | "cross";
+}
+
+export const GRAPH_LINKS: readonly GraphLink[] = [
   // Root → Core
   { source: "root", target: "engineer", type: "hierarchy" },
   { source: "root", target: "thinker", type: "hierarchy" },
