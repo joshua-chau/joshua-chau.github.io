@@ -45,7 +45,7 @@
       aria-label="Open sidebar"
       title="Open sidebar"
     >
-      ☰
+      <svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#menu"></use></svg>
     </button>
     <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" class="backdrop"></div>
@@ -117,8 +117,17 @@
           aria-label="Toggle theme"
           title="Toggle theme"
         >
-          <span class="nav-icon">🌙</span>
-          <span class="nav-label">Dark mode</span>
+          <!-- One icon and label per theme; CSS shows the one for the current theme -->
+          <span class="nav-icon">
+            <svg class="ui-icon theme-opt theme-opt-light" aria-hidden="true"><use href="/pics/icons.svg#moon"></use></svg>
+            <svg class="ui-icon theme-opt theme-opt-dark" aria-hidden="true"><use href="/pics/icons.svg#eye"></use></svg>
+            <svg class="ui-icon theme-opt theme-opt-eye" aria-hidden="true"><use href="/pics/icons.svg#sun"></use></svg>
+          </span>
+          <span class="nav-label">
+            <span class="theme-opt theme-opt-light">Dark mode</span>
+            <span class="theme-opt theme-opt-dark">Eye protection</span>
+            <span class="theme-opt theme-opt-eye">Light mode</span>
+          </span>
         </button>
       </div>
     </header>
@@ -174,7 +183,7 @@
 
               <div class="ht-item up">
                 <div class="ht-connector"></div>
-                <div class="ht-node c1" title="Hello World">👶</div>
+                <div class="ht-node c1" title="Hello World"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#terminal"></use></svg></div>
                 <div class="ht-content">
                   <div class="ht-year">2002</div>
                   <div class="ht-desc">Hello World! The journey begins.</div>
@@ -183,7 +192,7 @@
 
               <div class="ht-item down">
                 <div class="ht-connector"></div>
-                <div class="ht-node c2" title="Discovery">🎒</div>
+                <div class="ht-node c2" title="Discovery"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#lightbulb"></use></svg></div>
                 <div class="ht-content">
                   <div class="ht-year">2018</div>
                   <div class="ht-desc">
@@ -194,7 +203,7 @@
 
               <div class="ht-item up">
                 <div class="ht-connector"></div>
-                <div class="ht-node c3" title="University">🎓</div>
+                <div class="ht-node c3" title="University"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#grad-cap"></use></svg></div>
                 <div class="ht-content">
                   <div class="ht-year">2021</div>
                   <div class="ht-desc">Began Engineering at U of T.</div>
@@ -203,7 +212,7 @@
 
               <div class="ht-item down">
                 <div class="ht-connector"></div>
-                <div class="ht-node c4" title="Creation">🛠️</div>
+                <div class="ht-node c4" title="Creation"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#code"></use></svg></div>
                 <div class="ht-content">
                   <div class="ht-year">2022</div>
                   <div class="ht-desc">Started building software projects.</div>
@@ -212,7 +221,7 @@
 
               <div class="ht-item up">
                 <div class="ht-connector"></div>
-                <div class="ht-node c5" title="Industry">💼</div>
+                <div class="ht-node c5" title="Industry"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#briefcase"></use></svg></div>
                 <div class="ht-content">
                   <div class="ht-year">2023</div>
                   <div class="ht-desc">
@@ -223,7 +232,7 @@
 
               <div class="ht-item down">
                 <div class="ht-connector"></div>
-                <div class="ht-node c6" title="Present">🚀</div>
+                <div class="ht-node c6" title="Present"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#send"></use></svg></div>
                 <div class="ht-content">
                   <div class="ht-year">Present</div>
                   <div class="ht-desc">Learning and building the future.</div>

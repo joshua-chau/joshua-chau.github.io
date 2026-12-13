@@ -137,3 +137,12 @@ footer {
 .fade-in:nth-child(5) {
   transition-delay: 0.4s;
 }
+
+/* ===== Sprite icons (public/pics/icons.svg) ===== */
+.ui-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}

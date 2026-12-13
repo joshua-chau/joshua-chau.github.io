@@ -198,6 +198,11 @@
   border: 1px solid rgba(59, 130, 246, 0.2);
 }
 
+.award-chip .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
 [data-theme="dark"] .award-chip {
   background: rgba(59, 130, 246, 0.15);
   color: #93c5fd;
@@ -274,6 +279,17 @@
 .project-icon {
   font-size: 2rem;
   margin-bottom: 0.75rem;
+  color: #3b82f6;
+}
+
+[data-theme="dark"] .project-icon {
+  color: #60a5fa;
+}
+
+.project-icon .ui-icon {
+  display: block;
+  width: 30px;
+  height: 30px;
 }
 
 .project-card h3 {

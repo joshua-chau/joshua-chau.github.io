@@ -207,6 +207,23 @@
   transform: scale(0.96);
 }
 
+/* Theme toggle: show only the icon and label for the current theme.
+   data-theme is set in <head> before first paint, so there's no flash. */
+.theme-opt {
+  display: none;
+}
+
+[data-theme="light"] .theme-opt-light,
+[data-theme="dark"] .theme-opt-dark,
+[data-theme="eye-protection"] .theme-opt-eye {
+  display: inline-block;
+}
+
+.theme-toggle .nav-icon .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
 .theme-toggle .nav-icon {
   width: 22px;
   height: 22px;
@@ -248,6 +265,11 @@
 }
 
 /* ===== Sidebar Toggle Button (mobile only) ===== */
+.sidebar-toggle .ui-icon {
+  width: 20px;
+  height: 20px;
+}
+
 .sidebar-toggle {
   position: fixed;
   top: 15px;

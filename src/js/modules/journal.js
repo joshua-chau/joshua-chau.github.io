@@ -1,4 +1,4 @@
-import { slugify } from "./utils.js";
+import { setIcon, slugify } from "./utils.js";
 
 /**
  * Initializes the journal sidebar navigation by dynamically generating
@@ -21,7 +21,7 @@ export function initJournal() {
         if (window.innerWidth <= 768) {
           document.body.classList.remove("sidebar-open");
           const sidebarToggle = document.getElementById("sidebarToggle");
-          if (sidebarToggle) sidebarToggle.textContent = "☰";
+          if (sidebarToggle) setIcon(sidebarToggle, "menu");
         }
       });
       li.appendChild(a);

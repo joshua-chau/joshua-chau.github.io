@@ -61,7 +61,7 @@
       aria-label="Open sidebar"
       title="Open sidebar"
     >
-      ☰
+      <svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#menu"></use></svg>
     </button>
     <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" class="backdrop"></div>
@@ -133,8 +133,17 @@
           aria-label="Toggle theme"
           title="Toggle theme"
         >
-          <span class="nav-icon">🌙</span>
-          <span class="nav-label">Dark mode</span>
+          <!-- One icon and label per theme; CSS shows the one for the current theme -->
+          <span class="nav-icon">
+            <svg class="ui-icon theme-opt theme-opt-light" aria-hidden="true"><use href="/pics/icons.svg#moon"></use></svg>
+            <svg class="ui-icon theme-opt theme-opt-dark" aria-hidden="true"><use href="/pics/icons.svg#eye"></use></svg>
+            <svg class="ui-icon theme-opt theme-opt-eye" aria-hidden="true"><use href="/pics/icons.svg#sun"></use></svg>
+          </span>
+          <span class="nav-label">
+            <span class="theme-opt theme-opt-light">Dark mode</span>
+            <span class="theme-opt theme-opt-dark">Eye protection</span>
+            <span class="theme-opt theme-opt-eye">Light mode</span>
+          </span>
         </button>
       </div>
     </header>

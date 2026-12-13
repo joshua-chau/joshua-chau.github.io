@@ -136,6 +136,12 @@
   font-weight: 500;
 }
 
+/* Node icon */
+.ht-node .ui-icon {
+  width: 22px;
+  height: 22px;
+}
+
 /* Node Colors */
 .ht-node.c1 {
   background: #e11d48;

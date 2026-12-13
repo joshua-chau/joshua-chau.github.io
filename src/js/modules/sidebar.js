@@ -3,6 +3,8 @@
  * and mobile overlay handling. Automatically resets states on layout breaks.
  */
 import { MOBILE_BREAKPOINT, SIDEBAR_STORAGE_KEY } from "./constants.js";
+import { setIcon } from "./utils.js";
+
 export function initSidebar() {
   const sidebar = document.querySelector(".sidebar");
   const sidebarToggle = document.getElementById("sidebarToggle");
@@ -46,11 +48,10 @@ export function initSidebar() {
   function toggleMobileSidebar() {
     document.body.classList.toggle("sidebar-open");
     if (sidebarToggle) {
-      sidebarToggle.textContent = document.body.classList.contains(
-        "sidebar-open",
-      )
-        ? "✕"
-        : "☰";
+      setIcon(
+        sidebarToggle,
+        document.body.classList.contains("sidebar-open") ? "close" : "menu",
+      );
     }
     updateMobileToggleLabel();
   }
@@ -75,7 +76,7 @@ export function initSidebar() {
   if (sidebarBackdrop) {
     sidebarBackdrop.addEventListener("click", () => {
       document.body.classList.remove("sidebar-open");
-      if (sidebarToggle) sidebarToggle.textContent = "☰";
+      if (sidebarToggle) setIcon(sidebarToggle, "menu");
       updateMobileToggleLabel();
     });
   }
@@ -96,7 +97,7 @@ export function initSidebar() {
   const handleMediaChange = (e) => {
     if (e.matches) {
       document.body.classList.remove("sidebar-open");
-      if (sidebarToggle) sidebarToggle.textContent = "☰";
+      if (sidebarToggle) setIcon(sidebarToggle, "menu");
       updateMobileToggleLabel();
     }
   };

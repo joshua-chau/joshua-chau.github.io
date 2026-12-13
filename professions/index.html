@@ -47,7 +47,7 @@
       aria-label="Open sidebar"
       title="Open sidebar"
     >
-      ☰
+      <svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#menu"></use></svg>
     </button>
     <!-- Mobile Backdrop -->
     <div id="sidebarBackdrop" class="backdrop"></div>
@@ -119,8 +119,17 @@
           aria-label="Toggle theme"
           title="Toggle theme"
         >
-          <span class="nav-icon">🌙</span>
-          <span class="nav-label">Dark mode</span>
+          <!-- One icon and label per theme; CSS shows the one for the current theme -->
+          <span class="nav-icon">
+            <svg class="ui-icon theme-opt theme-opt-light" aria-hidden="true"><use href="/pics/icons.svg#moon"></use></svg>
+            <svg class="ui-icon theme-opt theme-opt-dark" aria-hidden="true"><use href="/pics/icons.svg#eye"></use></svg>
+            <svg class="ui-icon theme-opt theme-opt-eye" aria-hidden="true"><use href="/pics/icons.svg#sun"></use></svg>
+          </span>
+          <span class="nav-label">
+            <span class="theme-opt theme-opt-light">Dark mode</span>
+            <span class="theme-opt theme-opt-dark">Eye protection</span>
+            <span class="theme-opt theme-opt-eye">Light mode</span>
+          </span>
         </button>
       </div>
     </header>
@@ -285,9 +294,11 @@
                 </div>
               </div>
               <div class="awards-row">
-                <span class="award-chip">🤖 AI Engineering Minor</span>
                 <span class="award-chip"
-                  >🎓 Engineering Leadership Certificate</span
+                  ><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#cpu"></use></svg> AI Engineering Minor</span
+                >
+                <span class="award-chip"
+                  ><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#award"></use></svg> Engineering Leadership Certificate</span
                 >
               </div>
             </div>
@@ -386,7 +397,7 @@
           </h2>
           <div class="project-grid">
             <div class="project-card">
-              <div class="project-icon">🗣️</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#volume"></use></svg></div>
               <h3>VIVIDpdf — Text-to-Speech Web App</h3>
               <span class="project-type">Capstone Project</span>
               <p>
@@ -404,7 +415,7 @@
             </div>
 
             <div class="project-card">
-              <div class="project-icon">✨</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#check-square"></use></svg></div>
               <h3>PixelNova — Productivity Management</h3>
               <span class="project-type">Course Project</span>
               <p>
@@ -424,7 +435,7 @@
             </div>
 
             <div class="project-card">
-              <div class="project-icon">🔍</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#search"></use></svg></div>
               <h3>Web Search Engine</h3>
               <span class="project-type">Course Project</span>
               <p>
@@ -442,7 +453,7 @@
             </div>
 
             <div class="project-card">
-              <div class="project-icon">🏎️</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#navigation"></use></svg></div>
               <h3>Autonomous Route-Following Car</h3>
               <span class="project-type">Hackathon Project</span>
               <p>
@@ -460,7 +471,7 @@
             </div>
 
             <div class="project-card">
-              <div class="project-icon">🎵</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#music"></use></svg></div>
               <h3>Smart Distance-Based Music Player</h3>
               <span class="project-type">Hackathon Project</span>
               <p>
@@ -497,7 +508,7 @@
           </h2>
           <div class="project-grid">
             <div class="project-card">
-              <div class="project-icon">🤝</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#users"></use></svg></div>
               <h3>Professional Mentorship</h3>
               <p>
                 Onboarded and mentored a new team member, facilitating their
@@ -507,7 +518,7 @@
             </div>
 
             <div class="project-card">
-              <div class="project-icon">📚</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#book-open"></use></svg></div>
               <h3>Academic Collaboration</h3>
               <p>
                 Spearheaded peer study groups and curated shared digital
@@ -517,7 +528,7 @@
             </div>
 
             <div class="project-card">
-              <div class="project-icon">📢</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#flag"></use></svg></div>
               <h3>Student Advocacy</h3>
               <p>
                 Led a successful initiative to modernize the University of
@@ -527,7 +538,7 @@
             </div>
 
             <div class="project-card">
-              <div class="project-icon">🌍</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#globe"></use></svg></div>
               <h3>International Student Support</h3>
               <p>
                 Provided cultural and academic orientation for incoming
@@ -537,7 +548,7 @@
             </div>
 
             <div class="project-card">
-              <div class="project-icon">💛</div>
+              <div class="project-icon"><svg class="ui-icon" aria-hidden="true"><use href="/pics/icons.svg#heart"></use></svg></div>
               <h3>Community Youth Club (HK)</h3>
               <p>
                 Participate in fundraising campaigns and community service
