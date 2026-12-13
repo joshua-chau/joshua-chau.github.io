@@ -1,0 +1,35 @@
+---
+/**
+ * "My Storyline": the horizontal timeline on the homepage, built from
+ * src/data/storyline.ts. Items alternate above and below the line (first
+ * above), and node colours cycle through c1–c6
+ * (src/css/components/horizontal-timeline.css).
+ */
+import Icon from "./Icon.astro";
+import { STORYLINE } from "../data/storyline";
+
+const COLOURS = 6;
+---
+
+<section class="life-stages fade-in">
+  <h2>My Storyline</h2>
+  <div class="ht-wrapper">
+    <div class="ht-container">
+      <div class="ht-axis"></div>
+      {
+        STORYLINE.map((item, i) => (
+          <div class:list={["ht-item", i % 2 === 0 ? "up" : "down"]}>
+            <div class="ht-connector" />
+            <div class:list={["ht-node", `c${(i % COLOURS) + 1}`]} title={item.title}>
+              <Icon name={item.icon} />
+            </div>
+            <div class="ht-content">
+              <div class="ht-year">{item.year}</div>
+              <div class="ht-desc">{item.text}</div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

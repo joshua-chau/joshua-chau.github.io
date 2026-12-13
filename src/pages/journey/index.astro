@@ -1,5 +1,4 @@
 ---
-// Phase 2 placeholder: real content arrives in Phase 4 of the migration.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
@@ -7,8 +6,53 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   title="Journey"
   description="A map of places Joshua Chau has visited and hopes to visit in the future."
 >
-  <section class="intro">
-    <h2>Journey</h2>
-    <p>This page's content moves to Astro in Phase 4 of the migration.</p>
+  <!-- Leaflet draws the map. Phase 5 loads it from npm. -->
+  <link
+    slot="head"
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <script
+    is:inline
+    slot="head"
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+
+  <section class="intro fade-in">
+    <h2>My Journey</h2>
+    <p>
+      A map pinpointing places I've been and where I'm hoping to visit in
+      the future.
+    </p>
+
+    <div class="map-legend">
+      <span class="legend-item"
+        ><span class="legend-color visited"></span> Visited</span
+      >
+      <span class="legend-item"
+        ><span class="legend-color future"></span> Future</span
+      >
+    </div>
+
+    <div class="map-container-wrapper">
+      <div id="journeyMap" class="journey-map"></div>
+    </div>
+
+    <div id="photos-section" class="photos-section hidden">
+      <h3 id="photos-title">Photos</h3>
+      <div class="photos-grid">
+        <p class="placeholder-text">
+          To be updated... (photos collection being developed continually)
+        </p>
+      </div>
+    </div>
   </section>
 </BaseLayout>
+
+<script>
+  // Map markers and popups, from src/data/journey.ts.
+  import "../../js/journey.js";
+</script>

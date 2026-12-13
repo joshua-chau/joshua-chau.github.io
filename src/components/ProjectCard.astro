@@ -1,0 +1,68 @@
+---
+/**
+ * One project card on the Experience page, from a file in src/content/projects/.
+ * The Markdown body is the description; the fields are described in
+ * src/content.config.ts.
+ */
+import { render, type CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { title, icon, type, dates, status, tags, repo, demo } = project.data;
+const { Content } = await render(project);
+
+// "CirKit — Item-Sharing Web App" → "CirKit", for the link labels screen readers announce.
+const name = title.split(" — ")[0];
+---
+
+<div class="project-card">
+  <div class="project-icon"><Icon name={icon} /></div>
+  <h3>{title}</h3>
+  <span class="project-type">{type}</span>
+  <Content />
+  <div class="tech-tags">
+    {tags.map((tag) => <span class:list={["tech-tag", tag.kind]}>{tag.label}</span>)}
+  </div>
+  {
+    (repo || demo) && (
+      <div class="project-links">
+        {repo && (
+          <a
+            class="project-link"
+            href={repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} source code on GitHub`}
+          >
+            <Icon name="github" fill="currentColor" /> Repo
+          </a>
+        )}
+        {demo && (
+          <a
+            class="project-link"
+            href={demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${name} live demo`}
+          >
+            <Icon name="globe" fill="currentColor" /> Demo
+          </a>
+        )}
+      </div>
+    )
+  }
+  {
+    status ? (
+      <div class="project-meta-flex">
+        <span class="project-date m-0">{dates}</span>
+        <span class="timeline-badge incoming-badge badge-sm">{status}</span>
+      </div>
+    ) : (
+      <span class="project-date">{dates}</span>
+    )
+  }
+</div>

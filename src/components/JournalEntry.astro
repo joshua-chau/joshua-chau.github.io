@@ -1,0 +1,21 @@
+---
+/**
+ * One Journal entry, from a file in src/content/journal/.
+ * The page passes the heading and ID so the "Entries" list links to the same ID.
+ */
+import { render, type CollectionEntry } from "astro:content";
+
+interface Props {
+  entry: CollectionEntry<"journal">;
+  heading: string;
+  id: string;
+}
+
+const { entry, heading, id } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<article class="entry" id={id}>
+  <h2>{heading}</h2>
+  <Content />
+</article>

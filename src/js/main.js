@@ -1,6 +1,5 @@
 import { initSidebar } from "./modules/sidebar.js";
 import { initTheme } from "./modules/theme.js";
-import { initJournal } from "./modules/journal.js";
 import { initAnimations } from "./modules/animations.js";
 import { initClipboard } from "./modules/clipboard.js";
 import { updateYear } from "./modules/utils.js";
@@ -16,7 +15,6 @@ const LOG_PREFIX = "[main]";
 const modules = [
   { name: "sidebar",    init: initSidebar },
   { name: "theme",      init: initTheme },
-  { name: "journal",    init: initJournal },
   { name: "animations", init: initAnimations },
   { name: "clipboard",  init: initClipboard },
   { name: "year",       init: updateYear },

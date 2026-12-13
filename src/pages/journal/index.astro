@@ -1,14 +1,40 @@
 ---
-// Phase 2 placeholder: real content arrives in Phase 4 of the migration.
+import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import JournalEntry from "../../components/JournalEntry.astro";
+import { entryHeading, entryId, sortNewestFirst } from "../../lib/journal";
+
+// One file per entry in src/content/journal/; a new entry is a new file.
+const entries = sortNewestFirst(await getCollection("journal")).map((entry) => {
+  const heading = entryHeading(entry);
+  return { entry, heading, id: entryId(heading) };
+});
 ---
 
 <BaseLayout
   title="Journal"
   description="Journal of Joshua Chau — Reflections, thoughts, and short learning notes."
 >
-  <section class="intro">
-    <h2>Journal</h2>
-    <p>This page's content moves to Astro in Phase 4 of the migration.</p>
+  <section>
+    <h1>Journal</h1>
+    <p class="note">
+      This is where I'll write reflections, thoughts, and short learning
+      notes.
+    </p>
+
+    <div class="journal-titles-section">
+      <div class="sidebar-section-title">Entries</div>
+      <ul id="titleList" class="title-list">
+        {
+          entries.map(({ heading, id }) => (
+            <li>
+              <a href={`#${id}`}>{heading}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {entries.map(({ entry, heading, id }) => <JournalEntry entry={entry} heading={heading} id={id} />)}
   </section>
 </BaseLayout>
