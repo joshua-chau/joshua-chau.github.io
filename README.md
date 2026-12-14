@@ -1,5 +1,7 @@
 # joshua-chau.github.io
 
-Serves as Joshua's personal webpage
+Joshua Chau's personal website: [https://joshua-chau.github.io/](https://joshua-chau.github.io/)
 
-Website: <a href="https://joshua-chau.github.io/" target="_blank">https://joshua-chau.github.io/</a>
+## License
+
+[MIT](LICENSE)
