@@ -10,7 +10,7 @@
  *     <a slot="after" class="download-fab" ...>...</a>   (optional, after the page)
  *   </BaseLayout>
  */
-import "../css/style.css";
+import "../styles/global.css";
 import Sidebar from "../components/Sidebar.astro";
 import Footer from "../components/Footer.astro";
 
@@ -73,11 +73,17 @@ const ogImage = new URL("/pics/og-card.png", Astro.site).href;
     <slot name="head" />
   </head>
 
-  <body>
+  {/* body::before is the soft glow behind the page in dark mode (--bg-glow). */}
+  <body
+    class="m-0 flex flex-col bg-page font-sans leading-[1.6] text-fg transition-[background-color,color] duration-350 before:pointer-events-none before:fixed before:inset-0 before:z-0 before:bg-(image:--bg-glow) before:transition-[background] before:duration-350 md:flex-row"
+  >
     <Sidebar />
 
-    <div class="content-wrapper">
-      <main>
+    {/* ::after dims the page while the pointer is over a Journal entry (.entry), which lifts above it. */}
+    <div
+      class="relative z-1 flex min-h-screen flex-1 flex-col after:pointer-events-none after:fixed after:inset-0 after:z-10 after:bg-black/0 after:transition-[background] after:duration-300 has-[.entry:hover]:after:bg-black/50 md:ml-rail md:transition-[margin-left] md:duration-280 md:ease-in-out"
+    >
+      <main class="mx-auto mt-16 mb-8 w-full max-w-[750px] flex-1 px-8">
         <slot />
       </main>
       <Footer />

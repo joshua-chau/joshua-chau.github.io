@@ -17,18 +17,21 @@ const entries = sortNewestFirst(await getCollection("journal")).map((entry) => {
 >
   <section>
     <h1>Journal</h1>
-    <p class="note">
+    <p class="text-[1.1rem] text-note italic transition-[color] duration-350">
       This is where I'll write reflections, thoughts, and short learning
       notes.
     </p>
 
-    <div class="journal-titles-section">
-      <div class="sidebar-section-title">Entries</div>
-      <ul id="titleList" class="title-list">
+    <div class="mt-8 rounded-xl border border-card-border bg-card px-6 py-5 shadow-[0_2px_4px_-1px_var(--card-shadow)]">
+      <div class="mb-3 text-[0.75rem] font-bold tracking-[1px] text-muted uppercase">Entries</div>
+      <ul id="titleList" class="m-0 flex list-none flex-col gap-1 p-0">
         {
           entries.map(({ heading, id }) => (
             <li>
-              <a href={`#${id}`}>{heading}</a>
+              <a
+                class="block rounded-md px-3 py-[0.4rem] text-[0.9rem] leading-[1.4] text-muted no-underline transition-all duration-200 hover:bg-sidebar-link-hover-bg hover:text-heading"
+                href={`#${id}`}
+              >{heading}</a>
             </li>
           ))
         }

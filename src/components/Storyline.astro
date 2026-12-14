@@ -1,34 +1,70 @@
 ---
 /**
  * "My Storyline": the horizontal timeline on the homepage, built from
- * src/data/storyline.ts. Items alternate above and below the line (first
- * above), and node colours cycle through c1–c6
- * (src/css/components/horizontal-timeline.css).
+ * src/data/storyline.ts. Items alternate above and below the line (first above),
+ * and node colours cycle through NODE_COLOURS. On phones (768px and narrower)
+ * it becomes a vertical list.
  */
 import Icon from "./Icon.astro";
 import { STORYLINE } from "../data/storyline";
 
-const COLOURS = 6;
+/** Node colour and its glow on hover, in order. */
+const NODE_COLOURS = [
+  "bg-rose-600 hover:shadow-[0_0_0_6px_var(--color-card),0_0_15px_var(--color-rose-600)]",
+  "bg-fuchsia-500 hover:shadow-[0_0_0_6px_var(--color-card),0_0_15px_var(--color-fuchsia-500)]",
+  "bg-violet-500 hover:shadow-[0_0_0_6px_var(--color-card),0_0_15px_var(--color-violet-500)]",
+  "bg-blue-500 hover:shadow-[0_0_0_6px_var(--color-card),0_0_15px_var(--color-blue-500)]",
+  "bg-sky-500 hover:shadow-[0_0_0_6px_var(--color-card),0_0_15px_var(--color-sky-500)]",
+  "bg-emerald-500 hover:shadow-[0_0_0_6px_var(--color-card),0_0_15px_var(--color-emerald-500)]",
+];
 ---
 
-<section class="life-stages fade-in">
+<section class="fade-in">
   <h2>My Storyline</h2>
-  <div class="ht-wrapper">
-    <div class="ht-container">
-      <div class="ht-axis"></div>
+  <div class="my-8 w-full overflow-hidden rounded-xl border border-card-border bg-card shadow-card max-md:py-4">
+    <div
+      class="relative flex w-full items-center justify-between px-8 py-[140px] max-md:flex-col max-md:items-start max-md:p-8"
+    >
+      {/* The line; on phones it runs down through the middle of the nodes (2rem padding + 22px). */}
+      <div
+        class="absolute top-1/2 right-8 left-8 z-1 h-1 -translate-y-1/2 rounded-xs bg-line max-md:top-12 max-md:right-auto max-md:bottom-12 max-md:left-[calc(2rem+22px)] max-md:h-auto max-md:w-1 max-md:translate-y-0"
+      ></div>
       {
-        STORYLINE.map((item, i) => (
-          <div class:list={["ht-item", i % 2 === 0 ? "up" : "down"]}>
-            <div class="ht-connector" />
-            <div class:list={["ht-node", `c${(i % COLOURS) + 1}`]} title={item.title}>
-              <Icon name={item.icon} />
+        STORYLINE.map((item, i) => {
+          const up = i % 2 === 0;
+          return (
+            <div class="group/item relative z-2 flex h-0 flex-1 items-center justify-center max-md:mb-10 max-md:h-auto max-md:w-full max-md:flex-row max-md:items-start max-md:justify-start max-md:last:mb-0">
+              {/* Short line from the axis to the text */}
+              <div
+                class:list={[
+                  "absolute left-1/2 z-1 h-[25px] w-0.5 -translate-x-1/2 bg-line transition-[background-color] duration-300 group-hover/item:bg-sidebar-link-hover max-md:hidden",
+                  up ? "bottom-0 mb-6" : "top-0 mt-6",
+                ]}
+              />
+              <div
+                class:list={[
+                  "z-3 flex size-11 cursor-pointer items-center justify-center rounded-full text-[1.25rem] text-white shadow-[0_0_0_5px_var(--color-card)] transition-all duration-300 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] hover:scale-120 max-md:relative max-md:shrink-0",
+                  NODE_COLOURS[i % NODE_COLOURS.length],
+                ]}
+                title={item.title}
+              >
+                <Icon name={item.icon} class="size-[22px]" />
+              </div>
+              <div
+                class:list={[
+                  "absolute w-40 text-center transition-[translate] duration-300",
+                  up
+                    ? "bottom-0 mb-[45px] group-hover/item:-translate-y-[5px]"
+                    : "top-0 mt-[45px] group-hover/item:translate-y-[5px]",
+                  "max-md:relative max-md:top-auto max-md:bottom-auto max-md:m-0 max-md:ml-6 max-md:w-auto max-md:max-w-full max-md:flex-1 max-md:text-left max-md:group-hover/item:translate-x-[5px] max-md:group-hover/item:translate-y-0",
+                ]}
+              >
+                <div class="mb-1 font-mono text-[1.15rem] font-extrabold text-heading">{item.year}</div>
+                <div class="text-[0.85rem] leading-[1.4] font-medium text-muted">{item.text}</div>
+              </div>
             </div>
-            <div class="ht-content">
-              <div class="ht-year">{item.year}</div>
-              <div class="ht-desc">{item.text}</div>
-            </div>
-          </div>
-        ))
+          );
+        })
       }
     </div>
   </div>

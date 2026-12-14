@@ -6,7 +6,11 @@
  * The graph code (with d3) is a separate download that starts only when someone
  * heads for the photo (pointer over it or touching it) or clicks it, so it never
  * slows down the first load of the homepage.
+ *
+ * The overlay's CSS is imported here rather than in the script: Astro doesn't bundle
+ * CSS that a lazily loaded script imports. It's small (under 1 KB compressed).
  */
+import "../styles/node-graph.css";
 ---
 
 <script>

@@ -6,7 +6,7 @@ import { MOBILE_BREAKPOINT, SIDEBAR_STORAGE_KEY } from "./constants.js";
 import { setIcon } from "./utils.js";
 
 export function initSidebar() {
-  const sidebar = document.querySelector(".sidebar");
+  const sidebar = document.getElementById("appSidebar");
   const sidebarToggle = document.getElementById("sidebarToggle");
   const sidebarExpandBtn = document.getElementById("sidebarExpandBtn");
   const sidebarBackdrop = document.getElementById("sidebarBackdrop");

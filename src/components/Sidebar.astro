@@ -40,24 +40,35 @@ const path = Astro.url.pathname.endsWith("/")
 <!-- Mobile menu button (shown on small screens only) -->
 <button
   id="sidebarToggle"
-  class="sidebar-toggle"
+  class="fixed top-[15px] left-[15px] z-60 hidden size-11 cursor-pointer items-center justify-center rounded-full bg-toggle text-[1.25rem] text-white shadow-[0_2px_8px_rgba(0,0,0,0.25)] transition-all duration-200 hover:scale-105 hover:bg-toggle-hover active:scale-95 active:bg-toggle-active max-md:flex"
   aria-label="Open sidebar"
   title="Open sidebar"
 >
-  <Icon name="menu" />
+  <Icon name="menu" class="size-5" />
 </button>
-<!-- Backdrop behind the open mobile menu -->
-<div id="sidebarBackdrop" class="backdrop"></div>
+<!-- Backdrop behind the open mobile menu (body.sidebar-open) -->
+<div
+  id="sidebarBackdrop"
+  class="pointer-events-none fixed inset-0 z-40 bg-backdrop opacity-0 transition-opacity duration-300 ease-in-out max-md:in-[.sidebar-open]:pointer-events-auto max-md:in-[.sidebar-open]:opacity-100"
+></div>
 
-<header class="sidebar" id="appSidebar">
-  <div class="sidebar-top">
+<!--
+  The sidebar: an icon rail on desktop that expands to show labels (.expanded, toggled by
+  the button at the top), and a menu that slides in on phones (body.sidebar-open).
+-->
+<header
+  id="appSidebar"
+  class="group/sidebar fixed inset-y-0 left-0 z-50 flex w-rail flex-col overflow-hidden bg-sidebar text-sidebar-text shadow-[1px_0_0_var(--color-sidebar-divider)] [transition:width_0.28s_cubic-bezier(0.4,0,0.2,1),background-color_0.35s_ease] max-md:w-sidebar max-md:-translate-x-full max-md:shadow-[4px_0_24px_rgba(0,0,0,0.3)] max-md:in-[.sidebar-open]:translate-x-0 md:translate-x-0 md:[&.expanded]:w-sidebar md:[&.expanded]:shadow-[1px_0_0_var(--color-sidebar-divider),4px_0_24px_rgba(0,0,0,0.2)]"
+>
+  <div class="shrink-0 p-3">
     <button
       id="sidebarExpandBtn"
-      class="sidebar-expand-btn"
+      class="flex size-11 cursor-pointer items-center justify-center rounded-full text-[0px] text-sidebar-icon transition-all duration-200 hover:bg-sidebar-link-hover-bg hover:text-sidebar-link-hover active:scale-92"
       aria-label="Expand sidebar"
       title="Expand sidebar"
     >
       <svg
+        class="size-[22px] shrink-0"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -72,26 +83,50 @@ const path = Astro.url.pathname.endsWith("/")
     </button>
   </div>
 
-  <h2 class="sidebar-name">Joshua Chau</h2>
+  <!-- Name: shown when the sidebar is expanded, and always in the mobile menu -->
+  <h2
+    class="pointer-events-none mx-0 mt-1 mb-2 h-0 -translate-x-2 overflow-hidden px-4 text-[1.05rem] font-semibold tracking-[0.3px] whitespace-nowrap text-sidebar-heading opacity-0 transition-[opacity,translate] duration-200 group-[.expanded]/sidebar:pointer-events-auto group-[.expanded]/sidebar:mb-3 group-[.expanded]/sidebar:h-auto group-[.expanded]/sidebar:translate-x-0 group-[.expanded]/sidebar:opacity-100 group-[.expanded]/sidebar:duration-250 group-[.expanded]/sidebar:delay-100 max-md:pointer-events-auto max-md:mb-3 max-md:h-auto max-md:translate-x-0 max-md:opacity-100"
+  >
+    Joshua Chau
+  </h2>
 
-  <nav>
+  <nav class="flex flex-1 flex-col gap-1 px-3 py-1">
     {
-      links.map(({ href, label, icon }) => (
-        <a
-          href={href}
-          class={href === path ? "active" : undefined}
-          title={label}
-        >
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d={icon} />
-          </svg>
-          <span class="nav-label">{label}</span>
-        </a>
-      ))
+      links.map(({ href, label, icon }) => {
+        const current = href === path;
+        return (
+          <a
+            href={href}
+            class:list={[
+              "group/link relative flex min-h-11 items-center gap-3.5 overflow-hidden rounded-3xl p-2.5 text-[0.9rem] whitespace-nowrap no-underline transition-all duration-180 active:scale-96",
+              // The current page keeps its colours on hover.
+              current
+                ? "bg-sidebar-link-active-bg font-semibold text-sidebar-link-active"
+                : "font-medium text-sidebar-link hover:bg-sidebar-link-hover-bg hover:text-sidebar-link-hover",
+            ]}
+            title={label}
+            aria-current={current ? "page" : undefined}
+          >
+            <svg
+              class:list={[
+                "size-[22px] shrink-0 transition-[color] duration-180",
+                current ? "text-sidebar-icon-active" : "text-sidebar-icon group-hover/link:text-sidebar-link-hover",
+              ]}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d={icon} />
+            </svg>
+            <span class="-translate-x-1.5 opacity-0 transition-[opacity,translate] duration-150 group-[.expanded]/sidebar:pointer-events-auto group-[.expanded]/sidebar:translate-x-0 group-[.expanded]/sidebar:opacity-100 group-[.expanded]/sidebar:duration-200 group-[.expanded]/sidebar:delay-80 max-md:pointer-events-auto max-md:translate-x-0 max-md:opacity-100">
+              {label}
+            </span>
+          </a>
+        );
+      })
     }
   </nav>
 
-  <div class="sidebar-bottom">
+  <div class="mt-auto flex shrink-0 flex-col gap-1 border-t border-sidebar-divider p-3">
     <ThemeToggle />
   </div>
 </header>

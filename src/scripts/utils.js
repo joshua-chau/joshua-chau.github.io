@@ -1,17 +1,11 @@
-const SVG_NS = "http://www.w3.org/2000/svg";
-
 /**
- * Replaces an element's contents with an icon from the SVG sprite
- * (/pics/icons.svg), e.g. setIcon(button, "menu").
- * @param {Element} el - The element to put the icon in.
+ * Changes the sprite icon (/pics/icons.svg) shown inside an element, e.g.
+ * setIcon(button, "close"). Only the icon's name changes: the <svg> and its classes
+ * (size, colour) stay as written in the markup (src/components/Icon.astro).
+ * @param {Element} el - The element that contains the icon.
  * @param {string} name - The sprite symbol id.
  */
 export function setIcon(el, name) {
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("class", "ui-icon");
-  svg.setAttribute("aria-hidden", "true");
-  const use = document.createElementNS(SVG_NS, "use");
-  use.setAttribute("href", `/pics/icons.svg#${name}`);
-  svg.appendChild(use);
-  el.replaceChildren(svg);
+  const use = el.querySelector("svg use");
+  if (use) use.setAttribute("href", `/pics/icons.svg#${name}`);
 }

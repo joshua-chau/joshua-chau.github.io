@@ -1,0 +1,25 @@
+---
+/**
+ * A card with an icon and a heading, on the Experience page: project cards
+ * (ProjectCard.astro) and Leadership & Community. The content goes in the slot;
+ * paragraphs in it, including ones written in Markdown, get the card's text style.
+ * On hover the card lifts and a gradient line appears along its top.
+ */
+import Icon from "./Icon.astro";
+import type { IconName } from "./icon-names";
+
+interface Props {
+  icon: IconName;
+  title: string;
+}
+
+const { icon, title } = Astro.props;
+---
+
+<div
+  class="relative flex flex-col overflow-hidden rounded-xl border border-card-border bg-card p-6 shadow-card transition-all duration-300 before:absolute before:top-0 before:right-0 before:left-0 before:h-[3px] before:bg-[linear-gradient(90deg,var(--color-blue-500),var(--color-violet-500),var(--color-pink-500))] before:opacity-0 before:transition-opacity before:duration-300 hover:-translate-y-1 hover:shadow-[0_12px_24px_var(--card-shadow-hover)] hover:before:opacity-100 dark:hover:shadow-[0_12px_24px_rgba(0,0,0,0.4),0_0_30px_rgba(59,130,246,0.08)] [&_p]:mt-[0.9rem] [&_p]:mb-6 [&_p]:text-[0.9rem] [&_p]:leading-[1.5] [&_p]:text-fg"
+>
+  <div class="mb-3 text-[2rem] text-blue-500 dark:text-blue-400"><Icon name={icon} class="block size-[30px]" /></div>
+  <h3 class="mt-0 mb-1 text-[1.15rem] font-bold text-heading">{title}</h3>
+  <slot />
+</div>

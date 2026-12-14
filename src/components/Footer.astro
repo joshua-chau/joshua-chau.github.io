@@ -6,19 +6,19 @@ const links = [
   {
     href: "https://github.com/joshua-chau",
     title: "View on GitHub",
-    class: "github-btn",
+    colour: "text-github hover:text-github-hover",
     icon: "github",
   },
   {
     href: "https://www.linkedin.com/in/tsz-tung-chau/",
     title: "View on LinkedIn",
-    class: "linkedin-btn",
+    colour: "text-linkedin hover:text-linkedin-hover",
     icon: "linkedin",
   },
 ] as const;
 ---
 
-<footer>
+<footer class="mt-auto flex justify-center gap-6 p-8 text-center">
   {
     links.map((link) => (
       <a
@@ -26,16 +26,12 @@ const links = [
         target="_blank"
         rel="noopener noreferrer"
         title={link.title}
-        class={link.class}
+        class:list={[
+          "flex items-center justify-center no-underline transition-[color,scale] duration-200 hover:scale-110",
+          link.colour,
+        ]}
       >
-        <Icon
-          name={link.icon}
-          class=""
-          width="24"
-          height="24"
-          fill="currentColor"
-          style="width: 24px; height: 24px"
-        />
+        <Icon name={link.icon} class="size-6" fill="currentColor" />
       </a>
     ))
   }

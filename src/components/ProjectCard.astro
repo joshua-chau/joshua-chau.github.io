@@ -5,7 +5,10 @@
  * src/content.config.ts.
  */
 import { render, type CollectionEntry } from "astro:content";
+import Badge from "./Badge.astro";
+import Card from "./Card.astro";
 import Icon from "./Icon.astro";
+import type { TechTagKind } from "../content.config";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -17,39 +20,64 @@ const { Content } = await render(project);
 
 // "CirKit — Item-Sharing Web App" → "CirKit", for the link labels screen readers announce.
 const name = title.split(" — ")[0];
+
+/**
+ * Colour of each kind of tech tag (the "kind" in the project file). data, tool and hw
+ * use the same colours as the matching skill groups lower on the page. Text is at
+ * least 4.5:1 against the tag in all three themes.
+ */
+const TAG_COLOURS: Record<TechTagKind, string> = {
+  js: "bg-yellow-400/15 text-yellow-800 dark:bg-yellow-400/20 dark:text-amber-400",
+  python: "bg-sky-500/15 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300",
+  "c-lang": "bg-[#555]/15 text-[#555] dark:bg-slate-400/20 dark:text-slate-400",
+  data: "bg-green-500/15 text-green-800 dark:bg-green-500/20 dark:text-green-400",
+  tool: "bg-blue-500/15 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300",
+  hw: "bg-orange-500/15 text-orange-800 dark:bg-orange-500/20 dark:text-orange-400",
+};
+
+const linkClass =
+  "inline-flex items-center gap-[0.35rem] rounded-md border border-line px-[0.7rem] py-[0.3rem] text-[0.8rem] font-medium text-fg no-underline transition-[background,border-color] duration-200 hover:border-blue-500/40 hover:bg-blue-500/10";
+const dateClass = "text-[0.75rem] text-muted";
 ---
 
-<div class="project-card">
-  <div class="project-icon"><Icon name={icon} /></div>
-  <h3>{title}</h3>
-  <span class="project-type">{type}</span>
+<Card icon={icon} title={title}>
+  <span class="mb-2 block text-[0.8rem] text-muted">{type}</span>
   <Content />
-  <div class="tech-tags">
-    {tags.map((tag) => <span class:list={["tech-tag", tag.kind]}>{tag.label}</span>)}
+  <div class="mb-3 flex flex-wrap gap-[0.35rem]">
+    {
+      tags.map((tag) => (
+        <span
+          class:list={[
+            "rounded-sm px-[0.55rem] py-[0.2rem] text-[0.7rem] font-semibold tracking-[0.3px] transition-transform duration-200 hover:scale-108",
+            TAG_COLOURS[tag.kind],
+          ]}
+        >{tag.label}</span>
+      ))
+    }
   </div>
   {
     (repo || demo) && (
-      <div class="project-links">
+      <div class="flex flex-wrap gap-2">
         {repo && (
           <a
-            class="project-link"
+            class={linkClass}
             href={repo}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${name} source code on GitHub`}
           >
-            <Icon name="github" fill="currentColor" /> Repo
+            <Icon name="github" class="size-3.5" fill="currentColor" /> Repo
           </a>
         )}
         {demo && (
           <a
-            class="project-link"
+            class={linkClass}
             href={demo}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${name} live demo`}
           >
-            <Icon name="globe" fill="currentColor" /> Demo
+            <Icon name="globe" class="size-3.5" fill="currentColor" /> Demo
           </a>
         )}
       </div>
@@ -57,12 +85,13 @@ const name = title.split(" — ")[0];
   }
   {
     status ? (
-      <div class="project-meta-flex">
-        <span class="project-date m-0">{dates}</span>
-        <span class="timeline-badge incoming-badge badge-sm">{status}</span>
+      <div class="mt-auto flex items-center justify-between pt-4">
+        <span class={dateClass}>{dates}</span>
+        <Badge small>{status}</Badge>
       </div>
     ) : (
-      <span class="project-date">{dates}</span>
+      // Below the Repo/Demo buttons, the date gets its own line.
+      <span class:list={[dateClass, (repo || demo) && "mt-3 block"]}>{dates}</span>
     )
   }
-</div>
+</Card>

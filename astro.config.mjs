@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
+import tailwindcss from "@tailwindcss/vite";
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -20,6 +21,11 @@ export default defineConfig({
   //   <strong>Agile environment</strong>
   // would show as "in anAgile environment".
   compressHTML: true,
+
+  // Tailwind CSS v4 (set up in src/styles/global.css).
+  vite: {
+    plugins: [tailwindcss()],
+  },
 
   // Defaults kept on purpose:
   // - build.format "directory" builds professions/index.html, so /professions/ keeps its address.

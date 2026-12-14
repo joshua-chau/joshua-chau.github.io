@@ -1,4 +1,7 @@
-/* ===== Node Graph Overlay ===== */
+/*
+ * The node graph overlay (opened from the profile photo on Home). src/scripts/node-graph.js
+ * creates these elements, so they can't take utilities. Imported by NodeGraph.astro.
+ */
 
 /* ── Overlay ─────────────────────────────────────────────────────────── */
 .graph-overlay {
@@ -65,7 +68,7 @@
 .graph-label,
 .graph-label-en {
   fill: rgba(255, 255, 255, 0.9);
-  font-family: "Inter Variable", "Inter", system-ui, sans-serif;
+  font-family: var(--font-sans);
   pointer-events: none;
   user-select: none;
 }
@@ -80,7 +83,7 @@
   top: 50%;
   right: 2rem;
   transform: translateY(-50%) translateX(24px);
-  width: 320px;
+  width: 378px; /* includes the padding and border (border-box), so the text is 320px wide */
   max-height: 80vh;
   overflow-y: auto;
   background: rgba(30, 41, 59, 0.75);
@@ -142,33 +145,7 @@
   margin: 0;
 }
 
-/* ── Avatar Click Hint ───────────────────────────────────────────────── */
-#profileAvatar {
-  cursor: pointer;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-#profileAvatar:hover {
-  transform: scale(1.05);
-  box-shadow:
-    0 0 0 3px rgba(99, 102, 241, 0.35),
-    0 0 24px rgba(99, 102, 241, 0.15);
-}
-
-.avatar-hint {
-  display: block;
-  text-align: center;
-  margin-top: 0.35rem;
-  font-size: 0.68rem;
-  color: var(--text-muted);
-  opacity: 0.65;
-  pointer-events: none;
-  letter-spacing: 0.02em;
-}
-
-/* ── Mobile Responsive ───────────────────────────────────────────────── */
+/* ── Phones: the info panel slides up from the bottom ────────────────── */
 @media (max-width: 768px) {
   .graph-info-panel {
     top: auto;

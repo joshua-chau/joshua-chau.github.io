@@ -1,0 +1,261 @@
+/*
+ * Site styles. Almost everything is Tailwind utilities in the components; this file holds
+ * the theme (colours, fonts, breakpoints, shadows), the three colour themes, base styles
+ * for headings, and the two small classes that scripts rely on (.icon and .fade-in).
+ *
+ * Two more files style elements that scripts create, so they can't take utilities:
+ *   node-graph.css   the graph overlay (imported by NodeGraph.astro, Home only)
+ *   journey-map.css  overrides for Leaflet's map parts (imported by JourneyMap.astro)
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "@fontsource-variable/inter";
+
+/* Theme variants: data-theme on <html> is set before the first paint (BaseLayout). */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant eye (&:where([data-theme="eye-protection"], [data-theme="eye-protection"] *));
+
+/*
+ * Hover effects also apply after a tap on touch screens, as they did before Tailwind.
+ * (Tailwind's default applies them only on devices that can hover.)
+ */
+@custom-variant hover (&:hover);
+
+@theme static {
+  /* Only the site's own colours and breakpoints, not Tailwind's defaults. */
+  --color-*: initial;
+  --breakpoint-*: initial;
+
+  /*
+   * Breakpoints, as the site used them before: the phone layout is 768px wide and narrower,
+   * so md: means "wider than 768px" and max-md: "768px or narrower".
+   */
+  --breakpoint-xs: 481px;
+  --breakpoint-sm: 601px;
+  --breakpoint-md: 769px;
+
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: monospace;
+  /* Chinese quote on the homepage */
+  --font-kai: "STKaiti", "Kaiti", "KaiTi_GB2312", "Noto Serif SC", serif;
+
+  /* Sidebar widths: the icon rail, and the expanded sidebar (or the open mobile menu). */
+  --spacing-rail: 68px;
+  --spacing-sidebar: 260px;
+
+  /* Card shadows; --card-shadow and --card-shadow-hover change with the theme. */
+  --shadow-card: 0 4px 6px -1px var(--card-shadow);
+  --shadow-card-lg: 0 4px 6px -1px var(--card-shadow), 0 2px 4px -1px var(--card-shadow);
+  --shadow-card-hover: 0 8px 20px var(--card-shadow-hover);
+
+  --default-transition-timing-function: ease;
+
+  /* ----- Colours that change with the theme (light values; dark and eye below) ----- */
+  --color-page: #f6f8fa;
+  --color-fg: #111;
+  --color-muted: #475569;
+  --color-note: #475569;
+  --color-heading: #0f172a;
+  --color-subheading: #1e293b;
+  --color-card: #fff;
+  --color-card-border: transparent;
+  /* Thin lines: dividers, the timeline axis */
+  --color-line: rgba(0, 0, 0, 0.1);
+  --color-sidebar: #111827;
+  --color-sidebar-text: #e2e8f0;
+  --color-sidebar-heading: #fff;
+  --color-sidebar-link: #9ca3af;
+  --color-sidebar-icon: #9ca3af;
+  --color-sidebar-link-hover: #e2e8f0;
+  --color-sidebar-link-hover-bg: hsla(254, 100%, 10%, 0.08);
+  --color-sidebar-link-active: #60a5fa;
+  --color-sidebar-icon-active: #60a5fa;
+  --color-sidebar-link-active-bg: rgba(96, 165, 250, 0.15);
+  --color-sidebar-divider: rgba(255, 255, 255, 0.08);
+  /* Mobile menu button */
+  --color-toggle: #1e293b;
+  --color-toggle-hover: #334155;
+  --color-toggle-active: #475569;
+  --color-backdrop: rgba(0, 0, 0, 0.4);
+  --color-github: rgb(99, 102, 241);
+  --color-github-hover: rgb(79, 70, 229);
+  --color-linkedin: rgb(10, 102, 194);
+  --color-linkedin-hover: rgb(0, 65, 130);
+
+  /*
+   * ----- Fixed colours -----
+   * Tailwind's names, with the hex values the site has always used (Tailwind v3's palette).
+   * Tailwind v4's own palette is OKLCH and slightly different.
+   */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-slate-400: #94a3b8;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-pink-500: #ec4899;
+  --color-rose-600: #e11d48;
+  --color-fuchsia-500: #d946ef;
+  --color-sky-300: #7dd3fc;
+  --color-sky-500: #0ea5e9;
+  --color-sky-800: #075985;
+  --color-emerald-500: #10b981;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-800: #166534;
+  --color-yellow-400: #facc15;
+  --color-yellow-800: #854d0e;
+  --color-amber-400: #fbbf24;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-orange-800: #9a3412;
+}
+
+@layer base {
+  :root {
+    --card-shadow: rgba(0, 0, 0, 0.05);
+    --card-shadow-hover: rgba(0, 0, 0, 0.05);
+    /* Soft glow behind the page in dark mode (body::before) */
+    --bg-glow: none;
+  }
+
+  [data-theme="dark"] {
+    --color-page: #0d1117;
+    --color-fg: #e6edf3;
+    --color-muted: #8b949e;
+    --color-note: #8b949e;
+    --color-heading: #e6edf3;
+    --color-subheading: #c9d1d9;
+    --color-card: #161b22;
+    --color-card-border: rgba(48, 54, 61, 0.6);
+    --color-line: rgba(48, 54, 61, 0.6);
+    --color-sidebar: #010409;
+    --color-sidebar-text: #c9d1d9;
+    --color-sidebar-heading: #f0f6fc;
+    --color-sidebar-link: #8b949e;
+    --color-sidebar-icon: #8b949e;
+    --color-sidebar-link-hover: #eff3e6;
+    --color-sidebar-link-hover-bg: rgba(255, 255, 255, 0.06);
+    --color-sidebar-link-active: #58a6ff;
+    --color-sidebar-icon-active: #58a6ff;
+    --color-sidebar-link-active-bg: rgba(88, 166, 255, 0.12);
+    --color-sidebar-divider: rgba(255, 255, 255, 0.06);
+    --color-toggle: #21262d;
+    --color-toggle-hover: #30363d;
+    --color-toggle-active: #484f58;
+    --color-backdrop: rgba(0, 0, 0, 0.6);
+    --color-github: #a5b4fc;
+    --color-github-hover: #818cf8;
+    --color-linkedin: #58a6ff;
+    --color-linkedin-hover: #79c0ff;
+    --card-shadow: rgba(0, 0, 0, 0.3);
+    --card-shadow-hover: rgba(0, 0, 0, 0.4);
+    --bg-glow: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(30, 64, 130, 0.25) 0%, transparent 70%);
+  }
+
+  [data-theme="eye-protection"] {
+    --color-page: #cce8cf;
+    --color-fg: #203022;
+    --color-muted: #4a5c4c;
+    --color-note: #4a5c4c;
+    --color-heading: #0a1f0d;
+    --color-subheading: #1a291c;
+    --color-card: #dcf2e0;
+    --color-card-border: #b5d6b8;
+    --color-line: rgba(0, 0, 0, 0.08);
+    --color-sidebar: #1e2b1f;
+    --color-sidebar-text: #c7edcc;
+    --color-sidebar-heading: #ffffff;
+    --color-sidebar-link: #8fa894;
+    --color-sidebar-icon: #8fa894;
+    --color-sidebar-link-hover: #ffffff;
+    --color-sidebar-link-hover-bg: hsla(129, 100%, 32%, 0.059);
+    --color-sidebar-link-active: #c7edcc;
+    --color-sidebar-icon-active: #c7edcc;
+    --color-sidebar-link-active-bg: rgba(143, 168, 148, 0.2);
+    --color-sidebar-divider: rgba(255, 255, 255, 0.06);
+    --color-toggle: #2a3b2b;
+    --color-toggle-hover: #52523c;
+    --color-toggle-active: #4a634b;
+    --card-shadow: rgba(0, 0, 0, 0.04);
+    --card-shadow-hover: rgba(0, 0, 0, 0.08);
+  }
+
+  /* Headings used across the pages and in Markdown; components override as needed. */
+  h1 {
+    color: var(--color-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    /* 0.67em is the browser's default top margin, which the page layout was built on */
+    margin-top: 0.67em;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.5px;
+    transition: color 0.35s ease;
+  }
+
+  h2 {
+    color: var(--color-subheading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    transition: color 0.35s ease;
+  }
+}
+
+@layer components {
+  /* Sprite icon (src/components/Icon.astro): 1em square by default; size utilities override. */
+  .icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+
+  /* Sections fade in as they scroll into view; src/scripts/animations.js adds .visible. */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Neighbouring sections appear one after another. */
+  .fade-in:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+  .fade-in:nth-child(3) {
+    transition-delay: 0.2s;
+  }
+  .fade-in:nth-child(4) {
+    transition-delay: 0.3s;
+  }
+  .fade-in:nth-child(5) {
+    transition-delay: 0.4s;
+  }
+}
+
+/*
+ * The site's blue-to-violet gradient: Send button, cGPA badge, download button.
+ * The 600 shades keep white text at least 4.5:1 (the 500 shades gave 3.7:1).
+ */
+@utility bg-brand-gradient {
+  background: linear-gradient(135deg, var(--color-blue-600), var(--color-violet-600));
+}

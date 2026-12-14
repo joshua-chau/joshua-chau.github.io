@@ -15,7 +15,11 @@ const { entry, heading, id } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<article class="entry" id={id}>
-  <h2>{heading}</h2>
+{/* "entry": BaseLayout dims the rest of the page while the pointer is over an entry. */}
+<article
+  class="entry relative my-8 rounded-xl border border-card-border bg-card p-8 shadow-card-lg [&_p]:my-4 [transition:translate_0.3s_ease,scale_0.3s_ease,box-shadow_0.3s_ease,background-color_0.35s_ease,border-color_0.35s_ease] hover:z-20 hover:-translate-y-1 hover:scale-101 hover:shadow-[0_20px_40px_-8px_var(--card-shadow-hover),0_8px_16px_-4px_var(--card-shadow-hover)]"
+  id={id}
+>
+  <h2 class="mt-0 mb-4 text-[1.5rem] text-heading">{heading}</h2>
   <Content />
 </article>

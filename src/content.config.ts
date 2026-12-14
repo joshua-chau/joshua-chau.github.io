@@ -23,11 +23,11 @@ const journal = defineCollection({
 });
 
 /**
- * Colour category of a tech tag on a project card (CSS class "tech-tag <kind>").
- * These are the categories the cards used before the migration. Only js, python and
- * c-lang have a colour in resume.css; data, tool and hw show the default tag style.
+ * Colour category of a tech tag on a project card. The colours are in
+ * src/components/ProjectCard.astro (TAG_COLOURS).
  */
 export const TECH_TAG_KINDS = ["js", "python", "c-lang", "data", "tool", "hw"] as const;
+export type TechTagKind = (typeof TECH_TAG_KINDS)[number];
 
 /**
  * Project cards on the Experience page: src/content/projects/<name>.md

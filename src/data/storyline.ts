@@ -2,8 +2,8 @@
  * "My Storyline" timeline on the homepage, oldest first.
  *
  * Layout and colour come from each item's position: items alternate above and
- * below the line (first above), and node colours cycle through c1–c6, the six
- * colours defined in src/css/components/horizontal-timeline.css.
+ * below the line (first above), and node colours cycle through the six in
+ * src/components/Storyline.astro.
  */
 import type { IconName } from "../components/icon-names";
 

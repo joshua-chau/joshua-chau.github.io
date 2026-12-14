@@ -2,9 +2,10 @@
 /**
  * An icon from the sprite (public/pics/icons.svg).
  *
- *   <Icon name="github" />                      → class="ui-icon" (sized by CSS)
- *   <Icon name="moon" class="ui-icon theme-opt" />
- *   <Icon name="github" class="" width="24" />  → no class
+ *   <Icon name="github" />                  → 1em square, sits on the text line
+ *   <Icon name="github" class="size-5" />   → 20px; utilities such as size, display or
+ *                                             colour override the .icon defaults
+ *                                             (src/styles/global.css)
  *
  * Decorative by default (aria-hidden); give the surrounding link or button the label.
  */
@@ -16,7 +17,7 @@ interface Props extends Omit<HTMLAttributes<"svg">, "class"> {
   class?: string;
 }
 
-const { name, class: className = "ui-icon", ...attrs } = Astro.props;
+const { name, class: className, ...attrs } = Astro.props;
 ---
 
-<svg class={className || undefined} aria-hidden="true" {...attrs}><use href={`/pics/icons.svg#${name}`}></use></svg>
+<svg class:list={["icon", className]} aria-hidden="true" {...attrs}><use href={`/pics/icons.svg#${name}`}></use></svg>

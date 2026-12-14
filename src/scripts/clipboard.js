@@ -17,7 +17,7 @@ export function initClipboard() {
           if (!textSpan) return;
           const originalText = textSpan.textContent;
           textSpan.textContent = "Copied!";
-          btn.style.color = "var(--sidebar-link-hover)";
+          btn.style.color = "var(--color-sidebar-link-hover)";
 
           setTimeout(() => {
             textSpan.textContent = originalText;
