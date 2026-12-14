@@ -55,15 +55,17 @@ const path = Astro.url.pathname.endsWith("/")
 <!--
   The sidebar: an icon rail on desktop that expands to show labels (.expanded, toggled by
   the button at the top), and a menu that slides in on phones (body.sidebar-open).
+  On phones the closed menu is invisible as well as off screen, so Tab can't reach its links.
 -->
 <header
   id="appSidebar"
-  class="group/sidebar fixed inset-y-0 left-0 z-50 flex w-rail flex-col overflow-hidden bg-sidebar text-sidebar-text shadow-[1px_0_0_var(--color-sidebar-divider)] [transition:width_0.28s_cubic-bezier(0.4,0,0.2,1),background-color_0.35s_ease] max-md:w-sidebar max-md:-translate-x-full max-md:shadow-[4px_0_24px_rgba(0,0,0,0.3)] max-md:in-[.sidebar-open]:translate-x-0 md:translate-x-0 md:[&.expanded]:w-sidebar md:[&.expanded]:shadow-[1px_0_0_var(--color-sidebar-divider),4px_0_24px_rgba(0,0,0,0.2)]"
+  class="group/sidebar fixed inset-y-0 left-0 z-50 flex w-rail flex-col overflow-hidden bg-sidebar text-sidebar-text shadow-[1px_0_0_var(--color-sidebar-divider)] [transition:width_0.28s_cubic-bezier(0.4,0,0.2,1),background-color_0.35s_ease] max-md:w-sidebar max-md:invisible max-md:-translate-x-full max-md:shadow-[4px_0_24px_rgba(0,0,0,0.3)] max-md:in-[.sidebar-open]:visible max-md:in-[.sidebar-open]:translate-x-0 md:translate-x-0 md:[&.expanded]:w-sidebar md:[&.expanded]:shadow-[1px_0_0_var(--color-sidebar-divider),4px_0_24px_rgba(0,0,0,0.2)]"
 >
   <div class="shrink-0 p-3">
+    {/* Desktop only: on phones it sits under the mobile menu button, so it's invisible there. */}
     <button
       id="sidebarExpandBtn"
-      class="flex size-11 cursor-pointer items-center justify-center rounded-full text-[0px] text-sidebar-icon transition-all duration-200 hover:bg-sidebar-link-hover-bg hover:text-sidebar-link-hover active:scale-92"
+      class="flex size-11 cursor-pointer items-center justify-center rounded-full text-[0px] text-sidebar-icon transition-all duration-200 hover:bg-sidebar-link-hover-bg hover:text-sidebar-link-hover active:scale-92 max-md:invisible"
       aria-label="Expand sidebar"
       title="Expand sidebar"
     >
@@ -94,11 +96,13 @@ const path = Astro.url.pathname.endsWith("/")
     {
       links.map(({ href, label, icon }) => {
         const current = href === path;
+        // Transitions are named, not "all": the phone menu switches visibility, and a link
+        // that transitioned it would still count as hidden when the script focuses it.
         return (
           <a
             href={href}
             class:list={[
-              "group/link relative flex min-h-11 items-center gap-3.5 overflow-hidden rounded-3xl p-2.5 text-[0.9rem] whitespace-nowrap no-underline transition-all duration-180 active:scale-96",
+              "group/link relative flex min-h-11 items-center gap-3.5 overflow-hidden rounded-3xl p-2.5 text-[0.9rem] whitespace-nowrap no-underline transition-[background-color,color,scale] duration-180 active:scale-96",
               // The current page keeps its colours on hover.
               current
                 ? "bg-sidebar-link-active-bg font-semibold text-sidebar-link-active"

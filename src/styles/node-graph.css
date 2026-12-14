@@ -52,16 +52,30 @@
     transform 0.2s ease;
 }
 
-.graph-close-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  transform: scale(1.1);
+/* Hover effects only with a mouse or trackpad, like the site's hover: utilities. */
+@media (hover: hover) {
+  .graph-close-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    transform: scale(1.1);
+  }
 }
 
 /* ── SVG Canvas ──────────────────────────────────────────────────────── */
 .graph-svg {
   flex: 1;
   display: block;
+}
+
+/* ── Keyboard focus on a node: a white ring around its circle ──────────── */
+/* (The browser's own outline would be a box around the circle and its label.) */
+.graph-node:focus {
+  outline: none;
+}
+
+.graph-node:focus-visible circle {
+  stroke: #fff;
+  stroke-width: 3px;
 }
 
 /* ── Node Labels ─────────────────────────────────────────────────────── */

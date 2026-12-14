@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import { satteri } from "@astrojs/markdown-satteri";
 import tailwindcss from "@tailwindcss/vite";
+import sitemap from "@astrojs/sitemap";
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -21,6 +22,10 @@ export default defineConfig({
   //   <strong>Agile environment</strong>
   // would show as "in anAgile environment".
   compressHTML: true,
+
+  // sitemap-index.xml and sitemap-0.xml, listing every page (not the 404 page);
+  // public/robots.txt points search engines to it.
+  integrations: [sitemap()],
 
   // Tailwind CSS v4 (set up in src/styles/global.css).
   vite: {

@@ -5,6 +5,10 @@
  * Renders a galaxy-burst graph centered on "Joshua Chau" with
  * drag, click-to-inspect, and keyboard-dismiss interactions.
  *
+ * Keyboard: the overlay acts as a dialog. Focus starts on the × button, Tab moves through
+ * the nodes (Enter or Space shows a node's details), Escape closes, and focus returns to
+ * the profile photo. While it's open, the rest of the page can't be focused (inert).
+ *
  * Loaded on demand by src/components/NodeGraph.astro, which calls openGraph().
  */
 import {
@@ -63,7 +67,17 @@ export function openGraph() {
   const overlay = document.createElement("div");
   overlay.id = "graphOverlay";
   overlay.className = "graph-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Node graph");
   document.body.appendChild(overlay);
+
+  // The rest of the page can't be focused or read while the graph is open. Only what
+  // wasn't inert already is changed, so closing restores the page exactly.
+  const background = [...document.body.children].filter(
+    (el) => el !== overlay && !el.inert,
+  );
+  background.forEach((el) => (el.inert = true));
 
   // Trigger CSS entrance transition on next frame
   requestAnimationFrame(() => overlay.classList.add("active"));
@@ -75,10 +89,12 @@ export function openGraph() {
   closeBtn.textContent = "×";
   closeBtn.addEventListener("click", closeGraph);
   overlay.appendChild(closeBtn);
+  closeBtn.focus();
 
-  // Info panel
+  // Info panel; screen readers announce its new content when a node is chosen.
   const panel = document.createElement("div");
   panel.className = "graph-info-panel";
+  panel.setAttribute("aria-live", "polite");
   const placeholder = document.createElement("div");
   placeholder.className = "graph-info-placeholder";
   placeholder.textContent = "Click a node to explore";
@@ -173,6 +189,10 @@ export function openGraph() {
     .data(nodes)
     .join("g")
     .attr("class", (d) => `graph-node level-${d.level}`)
+    // Reachable with Tab and named for screen readers, e.g. "工程师, Engineer"
+    .attr("tabindex", 0)
+    .attr("role", "button")
+    .attr("aria-label", (d) => (d.labelEn ? `${d.label}, ${d.labelEn}` : d.label))
     .style("cursor", "pointer")
     .call(buildDrag(d3, simulation));
 
@@ -219,44 +239,49 @@ export function openGraph() {
     .delay(900)
     .attr("opacity", 0.55);
 
-  // ── Hover: enlarge + reveal detail labels ─────────────────────────
-  nodeEls
-    .on("mouseenter", function (_event, d) {
-      const el = d3.select(this);
-      if (!el.classed("selected")) {
-        el.select("circle")
-          .transition()
-          .duration(200)
-          .attr("r", NODE_RADIUS[d.level] + 4);
-      }
-      if (d.level === 2) {
-        el.select(".graph-label").transition().duration(200).attr("opacity", 1);
-      }
-    })
-    .on("mouseleave", function (_event, d) {
-      const el = d3.select(this);
-      if (!el.classed("selected")) {
-        el.select("circle")
-          .transition()
-          .duration(200)
-          .attr("r", NODE_RADIUS[d.level]);
-        if (d.level === 2) {
-          el.select(".graph-label")
-            .transition()
-            .duration(200)
-            .attr("opacity", 0);
-        }
-      }
-    });
+  // ── Hover or keyboard focus: enlarge + reveal detail labels ───────
+  function highlight(_event, d) {
+    const el = d3.select(this);
+    if (!el.classed("selected")) {
+      el.select("circle")
+        .transition()
+        .duration(200)
+        .attr("r", NODE_RADIUS[d.level] + 4);
+    }
+    if (d.level === 2) {
+      el.select(".graph-label").transition().duration(200).attr("opacity", 1);
+    }
+  }
 
-  // ── Click: select node + show info panel ──────────────────────────
+  function unhighlight(_event, d) {
+    const el = d3.select(this);
+    if (!el.classed("selected")) {
+      el.select("circle")
+        .transition()
+        .duration(200)
+        .attr("r", NODE_RADIUS[d.level]);
+      if (d.level === 2) {
+        el.select(".graph-label")
+          .transition()
+          .duration(200)
+          .attr("opacity", 0);
+      }
+    }
+  }
+
+  nodeEls
+    .on("mouseenter", highlight)
+    .on("mouseleave", unhighlight)
+    .on("focus", highlight)
+    .on("blur", unhighlight);
+
+  // ── Click, Enter or Space: select node + show info panel ──────────
   let selectedG = null;
 
-  nodeEls.on("click", function (event, d) {
-    event.stopPropagation();
+  function selectNode(gElement, d) {
     deselectCurrent(d3, selectedG);
 
-    const el = d3.select(this);
+    const el = d3.select(gElement);
     el.classed("selected", true);
     el.select("circle")
       .transition()
@@ -266,10 +291,22 @@ export function openGraph() {
     if (d.level === 2) {
       el.select(".graph-label").transition().duration(200).attr("opacity", 1);
     }
-    selectedG = this;
+    selectedG = gElement;
 
     showPanel(panel, d);
-  });
+  }
+
+  nodeEls
+    .on("click", function (event, d) {
+      event.stopPropagation(); // not a background click
+      selectNode(this, d);
+    })
+    .on("keydown", function (event, d) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault(); // Space would scroll
+        selectNode(this, d);
+      }
+    });
 
   // Click canvas background → deselect
   svg.on("click", () => {
@@ -310,6 +347,7 @@ export function openGraph() {
     document.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("resize", onResize);
     simulation.stop();
+    background.forEach((el) => (el.inert = false));
   };
 }
 
@@ -319,6 +357,9 @@ function closeGraph() {
 
   overlay.classList.remove("active");
   if (overlay._cleanup) overlay._cleanup();
+
+  // Back to the photo that opened the graph, so keyboard users carry on from there.
+  document.getElementById("profileAvatar")?.focus({ preventScroll: true });
 
   // Remove after fade-out transition ends
   overlay.addEventListener("transitionend", () => overlay.remove(), {

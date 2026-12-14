@@ -13,15 +13,19 @@
 import "../styles/global.css";
 import Sidebar from "../components/Sidebar.astro";
 import Footer from "../components/Footer.astro";
+// The address of the site font's Latin file, the same one global.css's @font-face uses.
+import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 interface Props {
   /** Page name; the tab and link previews show "<title> | Joshua Chau". */
   title: string;
   /** One or two sentences for search results and link previews. */
   description: string;
+  /** For pages search engines shouldn't list (the 404 page): no canonical link or og:url. */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, noindex = false } = Astro.props;
 const fullTitle = `${title} | Joshua Chau`;
 
 // Full address of this page, always with a trailing slash (e.g. .../professions/).
@@ -37,11 +41,30 @@ const ogImage = new URL("/pics/og-card.png", Astro.site).href;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="view-transition" content="same-origin" />
+    <!--
+      Moving between the site's pages cross-fades them (cross-document view transitions;
+      other browsers change page as before). Off for visitors who ask for reduced motion.
+      Inline and first in <head> on purpose: the new page must declare this before its
+      first paint, and in tests the site's stylesheet sometimes arrived too late, which
+      cancelled the transition.
+    -->
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    {/*
+      Fetch the site font (Inter, Latin letters) straight away, not after the stylesheet.
+      Otherwise text is first drawn in a fallback font and redrawn when Inter arrives, which
+      moves the page a little and makes Lighthouse wait for the font.
+    */}
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <title>{fullTitle}</title>
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={pageUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={pageUrl} />}
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -52,7 +75,7 @@ const ogImage = new URL("/pics/og-card.png", Astro.site).href;
       property="og:image:alt"
       content="Tsz Tung (Joshua) Chau, Software &amp; AI engineering, Industrial Engineering MEng at the University of Toronto"
     />
-    <meta property="og:url" content={pageUrl} />
+    {!noindex && <meta property="og:url" content={pageUrl} />}
     <meta property="og:type" content="website" />
     <!-- Ask Discord, LinkedIn, Slack and X to show og:image as a large banner -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -79,9 +102,12 @@ const ogImage = new URL("/pics/og-card.png", Astro.site).href;
   >
     <Sidebar />
 
-    {/* ::after dims the page while the pointer is over a Journal entry (.entry), which lifts above it. */}
+    {/*
+      ::after dims the page while the pointer is over a Journal entry (.entry), which lifts above it.
+      Only with a mouse or trackpad, like hover: effects; a tap on a phone would leave it dimmed.
+    */}
     <div
-      class="relative z-1 flex min-h-screen flex-1 flex-col after:pointer-events-none after:fixed after:inset-0 after:z-10 after:bg-black/0 after:transition-[background] after:duration-300 has-[.entry:hover]:after:bg-black/50 md:ml-rail md:transition-[margin-left] md:duration-280 md:ease-in-out"
+      class="relative z-1 flex min-h-screen flex-1 flex-col after:pointer-events-none after:fixed after:inset-0 after:z-10 after:bg-black/0 after:transition-[background] after:duration-300 [@media(hover:hover)]:has-[.entry:hover]:after:bg-black/50 md:ml-rail md:transition-[margin-left] md:duration-280 md:ease-in-out"
     >
       <main class="mx-auto mt-16 mb-8 w-full max-w-[750px] flex-1 px-8">
         <slot />
@@ -92,10 +118,3 @@ const ogImage = new URL("/pics/og-card.png", Astro.site).href;
     <slot name="after" />
   </body>
 </html>
-
-<script>
-  // Fade sections in as they scroll into view (every page has .fade-in sections).
-  // Each component loads its own script: Sidebar, ThemeToggle, ContactForm, NodeGraph, JourneyMap.
-  import { initAnimations } from "../scripts/animations.js";
-  initAnimations();
-</script>

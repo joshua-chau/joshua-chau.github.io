@@ -1,0 +1,5 @@
+# Every page may be crawled. The sitemap is made at build time (@astrojs/sitemap).
+User-agent: *
+Allow: /
+
+Sitemap: https://joshua-chau.github.io/sitemap-index.xml
