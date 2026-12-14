@@ -1,0 +1,62 @@
+/*
+ * Overrides for the parts of the Leaflet map that Leaflet itself creates (tiles, zoom
+ * buttons, popups). Imported by JourneyMap.astro after Leaflet's own CSS, so equal
+ * selectors win; the popup rules use !important because Leaflet's are more specific.
+ */
+
+/*
+ * Leaflet's CSS, and the marker dots in journey-map.js, size things for the browser's
+ * default content-box. Tailwind's reset makes every element border-box, which shrinks
+ * the zoom buttons, the popup tip and the dots, so restore content-box inside the map.
+ * :where() keeps it at zero specificity: it still beats the reset (which sits in a
+ * cascade layer) but loses to the two Leaflet rules that ask for border-box.
+ */
+:where(.leaflet-container, .leaflet-container *, .leaflet-container ::before, .leaflet-container ::after) {
+  box-sizing: content-box;
+}
+
+/* Dark theme: invert the map tiles and controls for a dark map. */
+[data-theme="dark"] .leaflet-layer,
+[data-theme="dark"] .leaflet-control-zoom-in,
+[data-theme="dark"] .leaflet-control-zoom-out,
+[data-theme="dark"] .leaflet-control-attribution {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}
+
+[data-theme="dark"] .leaflet-container {
+  background: #000;
+}
+
+/* Marker popups follow the site's card colours. */
+.leaflet-popup-content-wrapper {
+  background: var(--color-card) !important;
+  color: var(--color-fg) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 6px -1px var(--card-shadow) !important;
+  border: 1px solid var(--color-card-border) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--color-card) !important;
+  border-bottom: 1px solid var(--color-card-border) !important;
+  border-right: 1px solid var(--color-card-border) !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 16px !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* Popup text, created by src/scripts/journey-map.js */
+.popup-title {
+  margin: 0 0 4px 0 !important;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  color: var(--color-heading) !important;
+}
+
+.popup-status {
+  margin: 0 !important;
+  font-size: 0.85rem !important;
+  color: var(--color-muted) !important;
+}

@@ -1,0 +1,148 @@
+---
+/**
+ * Site navigation: the mobile menu button, the backdrop behind the open mobile menu,
+ * and the sidebar rail with the menu and the theme button.
+ * src/scripts/sidebar.js handles opening, closing and expanding.
+ */
+import Icon from "./Icon.astro";
+import ThemeToggle from "./ThemeToggle.astro";
+
+/** Menu order: About, Experience, Journal, Journey. */
+const links = [
+  {
+    href: "/",
+    label: "About",
+    icon: "M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z",
+  },
+  {
+    href: "/professions/",
+    label: "Experience",
+    icon: "M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z",
+  },
+  {
+    href: "/journal/",
+    label: "Journal",
+    icon: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+  },
+  {
+    href: "/journey/",
+    label: "Journey",
+    icon: "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
+  },
+];
+
+// The current page, with a trailing slash so "/professions" and "/professions/" match.
+const path = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+---
+
+<!-- Mobile menu button (shown on small screens only) -->
+<button
+  id="sidebarToggle"
+  class="fixed top-[15px] left-[15px] z-60 hidden size-11 cursor-pointer items-center justify-center rounded-full bg-toggle text-[1.25rem] text-white shadow-[0_2px_8px_rgba(0,0,0,0.25)] transition-all duration-200 hover:scale-105 hover:bg-toggle-hover active:scale-95 active:bg-toggle-active max-md:flex"
+  aria-label="Open sidebar"
+  title="Open sidebar"
+>
+  <Icon name="menu" class="size-5" />
+</button>
+<!-- Backdrop behind the open mobile menu (body.sidebar-open) -->
+<div
+  id="sidebarBackdrop"
+  class="pointer-events-none fixed inset-0 z-40 bg-backdrop opacity-0 transition-opacity duration-300 ease-in-out max-md:in-[.sidebar-open]:pointer-events-auto max-md:in-[.sidebar-open]:opacity-100"
+></div>
+
+<!--
+  The sidebar: an icon rail on desktop that expands to show labels (.expanded, toggled by
+  the button at the top), and a menu that slides in on phones (body.sidebar-open).
+  On phones the closed menu is invisible as well as off screen, so Tab can't reach its links.
+-->
+<header
+  id="appSidebar"
+  class="group/sidebar fixed inset-y-0 left-0 z-50 flex w-rail flex-col overflow-hidden bg-sidebar text-sidebar-text shadow-[1px_0_0_var(--color-sidebar-divider)] [transition:width_0.28s_cubic-bezier(0.4,0,0.2,1),background-color_0.35s_ease] max-md:w-sidebar max-md:invisible max-md:-translate-x-full max-md:shadow-[4px_0_24px_rgba(0,0,0,0.3)] max-md:in-[.sidebar-open]:visible max-md:in-[.sidebar-open]:translate-x-0 md:translate-x-0 md:[&.expanded]:w-sidebar md:[&.expanded]:shadow-[1px_0_0_var(--color-sidebar-divider),4px_0_24px_rgba(0,0,0,0.2)]"
+>
+  <div class="shrink-0 p-3">
+    {/* Desktop only: on phones it sits under the mobile menu button, so it's invisible there. */}
+    <button
+      id="sidebarExpandBtn"
+      class="flex size-11 cursor-pointer items-center justify-center rounded-full text-[0px] text-sidebar-icon transition-all duration-200 hover:bg-sidebar-link-hover-bg hover:text-sidebar-link-hover active:scale-92 max-md:invisible"
+      aria-label="Expand sidebar"
+      title="Expand sidebar"
+    >
+      <svg
+        class="size-[22px] shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Name: shown when the sidebar is expanded, and always in the mobile menu -->
+  <h2
+    class="pointer-events-none mx-0 mt-1 mb-2 h-0 -translate-x-2 overflow-hidden px-4 text-[1.05rem] font-semibold tracking-[0.3px] whitespace-nowrap text-sidebar-heading opacity-0 transition-[opacity,translate] duration-200 group-[.expanded]/sidebar:pointer-events-auto group-[.expanded]/sidebar:mb-3 group-[.expanded]/sidebar:h-auto group-[.expanded]/sidebar:translate-x-0 group-[.expanded]/sidebar:opacity-100 group-[.expanded]/sidebar:duration-250 group-[.expanded]/sidebar:delay-100 max-md:pointer-events-auto max-md:mb-3 max-md:h-auto max-md:translate-x-0 max-md:opacity-100"
+  >
+    Joshua Chau
+  </h2>
+
+  <nav class="flex flex-1 flex-col gap-1 px-3 py-1">
+    {
+      links.map(({ href, label, icon }) => {
+        const current = href === path;
+        // Transitions are named, not "all": the phone menu switches visibility, and a link
+        // that transitioned it would still count as hidden when the script focuses it.
+        return (
+          <a
+            href={href}
+            class:list={[
+              "group/link relative flex min-h-11 items-center gap-3.5 overflow-hidden rounded-3xl p-2.5 text-[0.9rem] whitespace-nowrap no-underline transition-[background-color,color,scale] duration-180 active:scale-96",
+              // The current page keeps its colours on hover.
+              current
+                ? "bg-sidebar-link-active-bg font-semibold text-sidebar-link-active"
+                : "font-medium text-sidebar-link hover:bg-sidebar-link-hover-bg hover:text-sidebar-link-hover",
+            ]}
+            title={label}
+            aria-current={current ? "page" : undefined}
+          >
+            <svg
+              class:list={[
+                "size-[22px] shrink-0 transition-[color] duration-180",
+                current ? "text-sidebar-icon-active" : "text-sidebar-icon group-hover/link:text-sidebar-link-hover",
+              ]}
+              viewBox="0 0 24 24"
+              fill="currentColor"
+            >
+              <path d={icon} />
+            </svg>
+            <span class="-translate-x-1.5 opacity-0 transition-[opacity,translate] duration-150 group-[.expanded]/sidebar:pointer-events-auto group-[.expanded]/sidebar:translate-x-0 group-[.expanded]/sidebar:opacity-100 group-[.expanded]/sidebar:duration-200 group-[.expanded]/sidebar:delay-80 max-md:pointer-events-auto max-md:translate-x-0 max-md:opacity-100">
+              {label}
+            </span>
+          </a>
+        );
+      })
+    }
+  </nav>
+
+  <div class="mt-auto flex shrink-0 flex-col gap-1 border-t border-sidebar-divider p-3">
+    <ThemeToggle />
+  </div>
+</header>
+<!-- Restore the desktop expanded state before the first paint, so it doesn't flicker -->
+<script is:inline>
+  if (localStorage.getItem("sidebar-expanded") === "true") {
+    document.getElementById("appSidebar").classList.add("expanded");
+  }
+</script>
+
+<script>
+  // Desktop expand/collapse, mobile menu, and labels for both buttons.
+  import { initSidebar } from "../scripts/sidebar.js";
+  initSidebar();
+</script>

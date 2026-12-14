@@ -1,0 +1,34 @@
+---
+/**
+ * The node graph that opens when the profile photo (#profileAvatar, a button) is clicked,
+ * tapped, or pressed with Enter or Space.
+ * No markup of its own: src/scripts/node-graph.js builds the overlay.
+ *
+ * The graph code (with d3) is a separate download that starts only when someone
+ * heads for the photo (pointer over it, touching it, or tabbing to it) or clicks it, so it never
+ * slows down the first load of the homepage.
+ *
+ * The overlay's CSS is imported here rather than in the script: Astro doesn't bundle
+ * CSS that a lazily loaded script imports. It's small (under 1 KB compressed).
+ */
+import "../styles/node-graph.css";
+---
+
+<script>
+  const avatar = document.getElementById("profileAvatar");
+  let graph: Promise<typeof import("../scripts/node-graph.js")> | undefined;
+  const load = () => (graph ??= import("../scripts/node-graph.js"));
+
+  if (avatar) {
+    avatar.addEventListener("pointerenter", load, { once: true });
+    avatar.addEventListener("focus", load, { once: true });
+    avatar.addEventListener("click", () => {
+      load()
+        .then((m) => m.openGraph())
+        .catch((err) => {
+          graph = undefined; // let the next click try again
+          console.error("[node-graph] Could not load the graph:", err);
+        });
+    });
+  }
+</script>

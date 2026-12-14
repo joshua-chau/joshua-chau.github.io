@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JournalEntry from "../../components/JournalEntry.astro";
+import { entryHeading, entryId, sortNewestFirst } from "../../lib/journal";
+
+// One file per entry in src/content/journal/; a new entry is a new file.
+const entries = sortNewestFirst(await getCollection("journal")).map((entry) => {
+  const heading = entryHeading(entry);
+  return { entry, heading, id: entryId(heading) };
+});
+---
+
+<BaseLayout
+  title="Journal"
+  description="Journal of Joshua Chau — Reflections, thoughts, and short learning notes."
+>
+  <section>
+    <h1>Journal</h1>
+    <p class="text-[1.1rem] text-note italic transition-[color] duration-350">
+      This is where I'll write reflections, thoughts, and short learning
+      notes.
+    </p>
+
+    <div class="mt-8 rounded-xl border border-card-border bg-card px-6 py-5 shadow-[0_2px_4px_-1px_var(--card-shadow)]">
+      <div class="mb-3 text-[0.75rem] font-bold tracking-[1px] text-muted uppercase">Entries</div>
+      <ul id="titleList" class="m-0 flex list-none flex-col gap-1 p-0">
+        {
+          entries.map(({ heading, id }) => (
+            <li>
+              <a
+                class="block rounded-md px-3 py-[0.4rem] text-[0.9rem] leading-[1.4] text-muted no-underline transition-all duration-200 hover:bg-sidebar-link-hover-bg hover:text-heading"
+                href={`#${id}`}
+              >{heading}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    {entries.map(({ entry, heading, id }) => <JournalEntry entry={entry} heading={heading} id={id} />)}
+  </section>
+</BaseLayout>

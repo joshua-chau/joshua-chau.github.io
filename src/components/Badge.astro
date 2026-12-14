@@ -1,0 +1,19 @@
+---
+/**
+ * Small green status badge on the Experience page: "Open to an 8-month co-op" under
+ * the MEng, and "In Progress" on project cards (small).
+ */
+interface Props {
+  /** Smaller text, for project cards. */
+  small?: boolean;
+}
+
+const { small = false } = Astro.props;
+---
+
+<span
+  class:list={[
+    "rounded-xl border border-green-500/30 bg-green-500/15 px-[0.6rem] py-[0.2rem] font-semibold tracking-[0.5px] text-green-800 uppercase dark:text-green-400",
+    small ? "text-[0.65rem]" : "text-[0.7rem]",
+  ]}><slot /></span
+>

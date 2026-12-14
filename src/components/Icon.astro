@@ -1,0 +1,23 @@
+---
+/**
+ * An icon from the sprite (public/pics/icons.svg).
+ *
+ *   <Icon name="github" />                  → 1em square, sits on the text line
+ *   <Icon name="github" class="size-5" />   → 20px; utilities such as size, display or
+ *                                             colour override the .icon defaults
+ *                                             (src/styles/global.css)
+ *
+ * Decorative by default (aria-hidden); give the surrounding link or button the label.
+ */
+import type { HTMLAttributes } from "astro/types";
+import type { IconName } from "./icon-names";
+
+interface Props extends Omit<HTMLAttributes<"svg">, "class"> {
+  name: IconName;
+  class?: string;
+}
+
+const { name, class: className, ...attrs } = Astro.props;
+---
+
+<svg class:list={["icon", className]} aria-hidden="true" {...attrs}><use href={`/pics/icons.svg#${name}`}></use></svg>
